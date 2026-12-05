@@ -38,6 +38,7 @@ describe('MhdAppShell', () => {
     expect(screen.getByText('People & Company')).toBeInTheDocument();
     expect(screen.getByText('Work')).toBeInTheDocument();
     expect(screen.queryByText('Security')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Ask' })).toBeInTheDocument();
   });
 
   it('marks the active item and navigates when an item is clicked', () => {
