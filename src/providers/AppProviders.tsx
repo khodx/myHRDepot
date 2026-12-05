@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { MhdAuthProvider } from '@/features/authentication/components/MhdAuthProvider';
+import { MhdAuthProvider } from '@/features/authentication/MhdAuthProvider';
 
 const queryClient = new QueryClient({
   defaultOptions: {

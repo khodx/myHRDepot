@@ -1,4 +1,4 @@
-import type { MhdBadgeVariant } from '@/components/ui/MhdBadge';
+export type MhdBadgeVariant = 'error' | 'warning' | 'success' | 'info' | 'neutral' | 'accent';
 import type { MhdAutomationSensitivity, MhdAutomationStepStatus } from './Types';
 
 /**

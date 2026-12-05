@@ -1,697 +1,189 @@
-import { lazy, Suspense } from 'react';
-import type { ComponentType } from 'react';
+import { Suspense } from 'react';
 import type { Location } from 'react-router-dom';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { MhdProtectedRoute } from '@/features/authentication/components/MhdProtectedRoute';
+import { MhdProtectedRoute } from '@/features/authentication/MhdProtectedRoute';
 import { MhdRoleGuardedRoute } from '@/appshell/MhdRoleGuardedRoute';
 import { MhdAppShell } from '@/appshell/MhdAppShell';
+import { MhdPlaceholderPage } from '@/appshell/MhdPlaceholderPage';
 import { PublicLayout } from '@/layouts/PublicLayout';
 
-/**
- * Wraps `lazy(() => import(...).then(...))` for a named (non-default)
- * export. Before 2026-08-06 (audit finding M18), every one of this file's
- * ~101 lazy page imports hand-rolled the `.then((module) => ({ default:
- * module.X }))` boilerplate inline. The `import(literal path)` call is
- * still written directly at each call site (just passed in as `loader`),
- * so Vite's static analysis for code-splitting still sees it.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- each lazily-loaded page has its own distinct props interface; `any` here matches how React's own LazyExoticComponent erases them
-function lazyPage<T extends ComponentType<any>>(
-  loader: () => Promise<Record<string, T>>,
-  exportName: string,
-) {
-  return lazy(() => loader().then((module) => ({ default: module[exportName] })));
+function placeholderPage(name: string) {
+  return function Placeholder(_props: Record<string, unknown>) {
+    return <MhdPlaceholderPage name={name} />;
+  };
 }
 
 // Auth pages (scaffold's existing authentication feature — canonical)
-const MhdLoginPage = lazyPage(
-  () => import('@/features/authentication/components/MhdLoginPage'),
-  'MhdLoginPage',
-);
-const MhdForgotPasswordPage = lazyPage(
-  () => import('@/features/authentication/components/MhdForgotPasswordPage'),
-  'MhdForgotPasswordPage',
-);
-const MhdResetPasswordPage = lazyPage(
-  () => import('@/features/authentication/components/MhdResetPasswordPage'),
-  'MhdResetPasswordPage',
-);
-const MhdAuthCallbackPage = lazyPage(
-  () => import('@/features/authentication/components/MhdAuthCallbackPage'),
-  'MhdAuthCallbackPage',
-);
-const MhdCompleteProfilePage = lazyPage(
-  () => import('@/features/authentication/components/MhdCompleteProfilePage'),
-  'MhdCompleteProfilePage',
-);
-const MhdEnrollMfaPage = lazyPage(
-  () => import('@/features/authentication/components/MhdEnrollMfaPage'),
-  'MhdEnrollMfaPage',
-);
-const MhdMfaChallengePage = lazyPage(
-  () => import('@/features/authentication/components/MhdMfaChallengePage'),
-  'MhdMfaChallengePage',
-);
-const MhdAccountSecurityPage = lazyPage(
-  () => import('@/features/authentication/components/MhdAccountSecurityPage'),
-  'MhdAccountSecurityPage',
-);
+const MhdLoginPage = placeholderPage('MhdLoginPage');
+const MhdForgotPasswordPage = placeholderPage('MhdForgotPasswordPage');
+const MhdResetPasswordPage = placeholderPage('MhdResetPasswordPage');
+const MhdAuthCallbackPage = placeholderPage('MhdAuthCallbackPage');
+const MhdCompleteProfilePage = placeholderPage('MhdCompleteProfilePage');
+const MhdEnrollMfaPage = placeholderPage('MhdEnrollMfaPage');
+const MhdMfaChallengePage = placeholderPage('MhdMfaChallengePage');
+const MhdAccountSecurityPage = placeholderPage('MhdAccountSecurityPage');
 
 // App pages
-const MhdDashboardPage = lazyPage(
-  () => import('@/features/dashboard/components/MhdDashboardPage'),
-  'MhdDashboardPage',
-);
-const MhdLegalSearchPage = lazyPage(
-  () => import('@/features/legal-search/components/MhdLegalSearchPage'),
-  'MhdLegalSearchPage',
-);
-const MhdKnowledgeCenterPage = lazyPage(
-  () => import('@/features/knowledge-center/components/MhdKnowledgeCenterPage'),
-  'MhdKnowledgeCenterPage',
-);
-const MhdKnowledgeCenterArticlePage = lazyPage(
-  () => import('@/features/knowledge-center/components/MhdKnowledgeCenterArticlePage'),
-  'MhdKnowledgeCenterArticlePage',
-);
-const MhdFunctionsReferencePage = lazyPage(
-  () => import('@/features/knowledge-center/components/MhdFunctionsReferencePage'),
-  'MhdFunctionsReferencePage',
-);
-const MhdKnowledgeCenterAdminEditorPage = lazyPage(
-  () => import('@/features/knowledge-center/components/MhdKnowledgeCenterAdminEditorPage'),
-  'MhdKnowledgeCenterAdminEditorPage',
-);
-const MhdKnowledgeCenterCompanyGuidancePage = lazyPage(
-  () => import('@/features/knowledge-center/components/MhdKnowledgeCenterCompanyGuidancePage'),
-  'MhdKnowledgeCenterCompanyGuidancePage',
-);
-const MhdKnowledgeCenterFeaturesPage = lazyPage(
-  () => import('@/features/knowledge-center/components/MhdKnowledgeCenterFeaturesPage'),
-  'MhdKnowledgeCenterFeaturesPage',
-);
-const MhdCalculatorPage = lazyPage(
-  () => import('@/features/calculator/components/MhdCalculatorPage'),
-  'MhdCalculatorPage',
-);
-const MhdTasksPage = lazyPage(
-  () => import('@/features/tasks/components/MhdTasksPage'),
-  'MhdTasksPage',
-);
-const MhdTaskFormPage = lazyPage(
-  () => import('@/features/tasks/components/MhdTaskFormPage'),
-  'MhdTaskFormPage',
-);
-const MhdTaskDetailPage = lazyPage(
-  () => import('@/appshell/components/MhdTaskDetailPage'),
-  'MhdTaskDetailPage',
-);
-const MhdSubtaskDetailPage = lazyPage(
-  () => import('@/features/tasks/components/MhdSubtaskDetailPage'),
-  'MhdSubtaskDetailPage',
-);
-const MhdTaskNotesPage = lazyPage(
-  () => import('@/features/notes/components/MhdTaskNotesPage'),
-  'MhdTaskNotesPage',
-);
-const MhdActivitiesPage = lazyPage(
-  () => import('@/features/activities/components/MhdActivitiesPage'),
-  'MhdActivitiesPage',
-);
-const MhdCalendarPage = lazyPage(
-  () => import('@/features/calendar/components/MhdCalendarPage'),
-  'MhdCalendarPage',
-);
-const MhdCommandCenterPage = lazyPage(
-  () => import('@/features/command-center/components/MhdCommandCenterPage'),
-  'MhdCommandCenterPage',
-);
-const MhdActivityDetailPage = lazyPage(
-  () => import('@/features/activities/components/MhdActivityDetailPage'),
-  'MhdActivityDetailPage',
-);
-const MhdActivityMessagesPage = lazyPage(
-  () => import('@/features/messaging/components/MhdActivityMessagesPage'),
-  'MhdActivityMessagesPage',
-);
-const MhdTaskActivitiesPage = lazyPage(
-  () => import('@/features/activities/components/MhdTaskActivitiesPage'),
-  'MhdTaskActivitiesPage',
-);
-const MhdTaskAttachmentsPage = lazyPage(
-  () => import('@/features/attachments/components/MhdTaskAttachmentsPage'),
-  'MhdTaskAttachmentsPage',
-);
-const MhdTaskReportsPage = lazyPage(
-  () => import('@/features/documents/components/MhdTaskReportsPage'),
-  'MhdTaskReportsPage',
-);
-const MhdTaskMessagesPage = lazyPage(
-  () => import('@/features/messaging/components/MhdTaskMessagesPage'),
-  'MhdTaskMessagesPage',
-);
-const MhdTaskDashboardReportPage = lazyPage(
-  () => import('@/features/tasks/components/MhdTaskDashboardReportPage'),
-  'MhdTaskDashboardReportPage',
-);
-const MhdTaskAuditPage = lazyPage(
-  () => import('@/features/audit/components/MhdTaskAuditPage'),
-  'MhdTaskAuditPage',
-);
-const MhdAuditReportsPage = lazyPage(
-  () => import('@/features/audit/components/MhdAuditReportsPage'),
-  'MhdAuditReportsPage',
-);
-const MhdDocumentRetentionSchedulesPage = lazyPage(
-  () => import('@/features/audit/components/MhdDocumentRetentionSchedulesPage'),
-  'MhdDocumentRetentionSchedulesPage',
-);
-const MhdDocumentsPage = lazyPage(
-  () => import('@/features/documents/components/MhdDocumentsPage'),
-  'MhdDocumentsPage',
-);
-const MhdFormsPage = lazyPage(
-  () => import('@/features/forms/components/MhdFormsPage'),
-  'MhdFormsPage',
-);
-const MhdFormDetailPage = lazyPage(
-  () => import('@/features/forms/components/MhdFormDetailPage'),
-  'MhdFormDetailPage',
-);
-const MhdFormBuilderPage = lazyPage(
-  () => import('@/features/forms/components/MhdFormBuilderPage'),
-  'MhdFormBuilderPage',
-);
-const MhdFormRendererPage = lazyPage(
-  () => import('@/features/forms/components/MhdFormRendererPage'),
-  'MhdFormRendererPage',
-);
-const MhdFormModalRoute = lazyPage(
-  () => import('@/features/forms/components/MhdFormModalRoute'),
-  'MhdFormModalRoute',
-);
-const MhdFormSubmissionsPage = lazyPage(
-  () => import('@/features/forms/components/MhdFormSubmissionsPage'),
-  'MhdFormSubmissionsPage',
-);
-const MhdFormLibraryPage = lazyPage(
-  () => import('@/features/forms/components/MhdFormLibraryPage'),
-  'MhdFormLibraryPage',
-);
-const MhdPropertyPage = lazyPage(
-  () => import('@/features/property/components/MhdPropertyPage'),
-  'MhdPropertyPage',
-);
-const MhdPropertyDetailPage = lazyPage(
-  () => import('@/features/property/components/MhdPropertyDetailPage'),
-  'MhdPropertyDetailPage',
-);
-const MhdEsignaturePage = lazyPage(
-  () => import('@/features/esignature/components/MhdEsignaturePage'),
-  'MhdEsignaturePage',
-);
-const MhdEsignatureDetailPage = lazyPage(
-  () => import('@/features/esignature/components/MhdEsignatureDetailPage'),
-  'MhdEsignatureDetailPage',
-);
-const MhdPublicSigningPage = lazyPage(
-  () => import('@/features/esignature/components/MhdPublicSigningPage'),
-  'MhdPublicSigningPage',
-);
-const MhdCertificateVerificationPage = lazyPage(
-  () => import('@/features/esignature/components/MhdCertificateVerificationPage'),
-  'MhdCertificateVerificationPage',
-);
-const MhdCommunicationsPage = lazyPage(
-  () => import('@/features/communications/components/MhdCommunicationsPage'),
-  'MhdCommunicationsPage',
-);
-const MhdAnnouncementsPage = lazyPage(
-  () => import('@/features/announcements/components/MhdAnnouncementsPage'),
-  'MhdAnnouncementsPage',
-);
-const MhdAnnouncementFormPage = lazyPage(
-  () => import('@/features/announcements/components/MhdAnnouncementFormPage'),
-  'MhdAnnouncementFormPage',
-);
-const MhdAnnouncementDetailPage = lazyPage(
-  () => import('@/features/announcements/components/MhdAnnouncementDetailPage'),
-  'MhdAnnouncementDetailPage',
-);
-const MhdMessagingPage = lazyPage(
-  () => import('@/features/messaging/components/MhdMessagingPage'),
-  'MhdMessagingPage',
-);
-const MhdCorrespondenceInboxPage = lazyPage(
-  () => import('@/features/correspondence/components/MhdCorrespondenceInboxPage'),
-  'MhdCorrespondenceInboxPage',
-);
-const MhdCorrespondenceAliasSettingsPage = lazyPage(
-  () => import('@/features/correspondence/components/MhdCorrespondenceAliasSettingsPage'),
-  'MhdCorrespondenceAliasSettingsPage',
-);
-const MhdSystemAlertsPage = lazyPage(
-  () => import('@/features/communications/components/MhdSystemAlertsPage'),
-  'MhdSystemAlertsPage',
-);
-const MhdAutomationsPage = lazyPage(
-  () => import('@/features/automations/components/MhdAutomationsPage'),
-  'MhdAutomationsPage',
-);
-const MhdCategoryLandingPage = lazyPage(
-  () => import('@/features/categories/components/MhdCategoryLandingPage'),
-  'MhdCategoryLandingPage',
-);
-const MhdWizardsPage = lazyPage(
-  () => import('@/features/wizards/components/MhdWizardsPage'),
-  'MhdWizardsPage',
-);
-const MhdAutomationRuleDetailPage = lazyPage(
-  () => import('@/features/automations/components/MhdAutomationRuleDetailPage'),
-  'MhdAutomationRuleDetailPage',
-);
-const MhdAutomationRunDetailPage = lazyPage(
-  () => import('@/features/automations/components/MhdAutomationRunDetailPage'),
-  'MhdAutomationRunDetailPage',
-);
-const MhdAdminSettingsPage = lazyPage(
-  () => import('@/features/admin/components/MhdAdminSettingsPage'),
-  'MhdAdminSettingsPage',
-);
-const MhdLabPage = lazyPage(() => import('@/features/lab/components/MhdLabPage'), 'MhdLabPage');
-const MhdEmployeeFilesPage = lazyPage(
-  () => import('@/features/employee-files/components/MhdEmployeeFilesPage'),
-  'MhdEmployeeFilesPage',
-);
-const MhdEmployeeFileCabinetPage = lazyPage(
-  () => import('@/features/employee-files/components/MhdEmployeeFileCabinetPage'),
-  'MhdEmployeeFileCabinetPage',
-);
-const MhdEmployeeFileRequirementsPage = lazyPage(
-  () => import('@/features/employee-files/components/MhdEmployeeFileRequirementsPage'),
-  'MhdEmployeeFileRequirementsPage',
-);
-const MhdEmployeeFileNewRecordPage = lazyPage(
-  () => import('@/features/employee-files/components/MhdEmployeeFileNewRecordPage'),
-  'MhdEmployeeFileNewRecordPage',
-);
-const MhdPeoplePage = lazyPage(
-  () => import('@/features/people/components/MhdPeoplePage'),
-  'MhdPeoplePage',
-);
-const MhdOrgChartPage = lazyPage(
-  () => import('@/features/people/components/MhdOrgChartPage'),
-  'MhdOrgChartPage',
-);
-const MhdPersonFormPage = lazyPage(
-  () => import('@/features/people/components/MhdPersonFormPage'),
-  'MhdPersonFormPage',
-);
-const MhdPersonDetailPage = lazyPage(
-  () => import('@/appshell/components/MhdPersonDetailPage'),
-  'MhdPersonDetailPage',
-);
-const MhdUsersPage = lazyPage(
-  () => import('@/features/users/components/MhdUsersPage'),
-  'MhdUsersPage',
-);
-const MhdUserInvitePage = lazyPage(
-  () => import('@/features/users/components/MhdUserInvitePage'),
-  'MhdUserInvitePage',
-);
-const MhdUserDetailPage = lazyPage(
-  () => import('@/features/users/components/MhdUserDetailPage'),
-  'MhdUserDetailPage',
-);
-const MhdUserFormPage = lazyPage(
-  () => import('@/features/users/components/MhdUserFormPage'),
-  'MhdUserFormPage',
-);
-const MhdCompaniesPage = lazyPage(
-  () => import('@/features/companies/components/MhdCompaniesPage'),
-  'MhdCompaniesPage',
-);
-const MhdCompanyFormPage = lazyPage(
-  () => import('@/features/companies/components/MhdCompanyFormPage'),
-  'MhdCompanyFormPage',
-);
-const MhdCompanyDetailPage = lazyPage(
-  () => import('@/appshell/components/MhdCompanyDetailPage'),
-  'MhdCompanyDetailPage',
-);
-const MhdApprovalsPage = lazyPage(
-  () => import('@/features/approvals/components/MhdApprovalsPage'),
-  'MhdApprovalsPage',
-);
-const MhdApprovalDetailPage = lazyPage(
-  () => import('@/features/approvals/components/MhdApprovalDetailPage'),
-  'MhdApprovalDetailPage',
-);
-const MhdPerformancePage = lazyPage(
-  () => import('@/features/performance/Components/MhdPerformancePage'),
-  'MhdPerformancePage',
-);
-const MhdReviewDetailPage = lazyPage(
-  () => import('@/features/performance/Components/MhdReviewDetailPage'),
-  'MhdReviewDetailPage',
-);
-const MhdCoachingPlanDetailPage = lazyPage(
-  () => import('@/features/performance/Components/MhdCoachingPlanDetailPage'),
-  'MhdCoachingPlanDetailPage',
-);
-const MhdFeedbackInvitationsPage = lazyPage(
-  () => import('@/features/performance/Components/MhdFeedbackInvitationsPage'),
-  'MhdFeedbackInvitationsPage',
-);
-const MhdReviewTemplatesPage = lazyPage(
-  () => import('@/features/performance/Components/MhdReviewTemplatesPage'),
-  'MhdReviewTemplatesPage',
-);
-const MhdFeedbackSettingsPage = lazyPage(
-  () => import('@/features/performance/Components/MhdFeedbackSettingsPage'),
-  'MhdFeedbackSettingsPage',
-);
-const MhdOnboardingIndexPage = lazyPage(
-  () => import('@/features/onboarding/components/MhdOnboardingIndexPage'),
-  'MhdOnboardingIndexPage',
-);
-const MhdOnboardingPersonPage = lazyPage(
-  () => import('@/features/onboarding/components/MhdOnboardingPersonPage'),
-  'MhdOnboardingPersonPage',
-);
-const MhdOffboardingPage = lazyPage(
-  () => import('@/features/offboarding/components/MhdOffboardingPage'),
-  'MhdOffboardingPage',
-);
-const MhdOffboardingCaseDetailPage = lazyPage(
-  () => import('@/features/offboarding/components/MhdOffboardingCaseDetailPage'),
-  'MhdOffboardingCaseDetailPage',
-);
-const MhdConductPage = lazyPage(
-  () => import('@/features/conduct/components/MhdConductPage'),
-  'MhdConductPage',
-);
-const MhdConductCaseDetailPage = lazyPage(
-  () => import('@/features/conduct/components/MhdConductCaseDetailPage'),
-  'MhdConductCaseDetailPage',
-);
-const MhdSchedulePage = lazyPage(
-  () => import('@/features/timeattendance/components/MhdSchedulePage'),
-  'MhdSchedulePage',
-);
-const MhdScheduleTemplatesPage = lazyPage(
-  () => import('@/features/timeattendance/components/MhdScheduleTemplatesPage'),
-  'MhdScheduleTemplatesPage',
-);
-const MhdScheduleTemplatePage = lazyPage(
-  () => import('@/features/timeattendance/components/MhdScheduleTemplatePage'),
-  'MhdScheduleTemplatePage',
-);
-const MhdAttendancePage = lazyPage(
-  () => import('@/features/timeattendance/components/MhdAttendancePage'),
-  'MhdAttendancePage',
-);
-const MhdAttendancePolicyPage = lazyPage(
-  () => import('@/features/timeattendance/components/MhdAttendancePolicyPage'),
-  'MhdAttendancePolicyPage',
-);
-const MhdJobsPage = lazyPage(() => import('@/features/jobs/components/MhdJobsPage'), 'MhdJobsPage');
-const MhdJobDescriptionWizard = lazyPage(
-  () => import('@/features/jobs/components/MhdJobDescriptionWizard'),
-  'MhdJobDescriptionWizard',
-);
-const MhdCompensationClassificationWizard = lazyPage(
-  () => import('@/features/compensation/components/MhdCompensationClassificationWizard'),
-  'MhdCompensationClassificationWizard',
-);
-const MhdContractorClassificationWizard = lazyPage(
-  () => import('@/features/contractor-classification/components/MhdContractorClassificationWizard'),
-  'MhdContractorClassificationWizard',
-);
-const MhdCompetencyLibraryPage = lazyPage(
-  () => import('@/features/jobs/components/MhdCompetencyLibraryPage'),
-  'MhdCompetencyLibraryPage',
-);
-const MhdJobDescriptionDisclaimersPage = lazyPage(
-  () => import('@/features/jobs/components/MhdJobDescriptionDisclaimersPage'),
-  'MhdJobDescriptionDisclaimersPage',
-);
-const MhdJobDetailPage = lazyPage(
-  () => import('@/features/jobs/components/MhdJobDetailPage'),
-  'MhdJobDetailPage',
-);
-const MhdMyJobPage = lazyPage(
-  () => import('@/features/jobs/components/MhdMyJobPage'),
-  'MhdMyJobPage',
-);
-const MhdMileagePage = lazyPage(
-  () => import('@/features/mileage/components/MhdMileagePage'),
-  'MhdMileagePage',
-);
-const MhdMileageClaimDetailPage = lazyPage(
-  () => import('@/features/mileage/components/MhdMileageClaimDetailPage'),
-  'MhdMileageClaimDetailPage',
-);
-const MhdLeavesPage = lazyPage(
-  () => import('@/features/leaves/components/MhdLeavesPage'),
-  'MhdLeavesPage',
-);
-const MhdLeaveTypeLibraryPage = lazyPage(
-  () => import('@/features/leaves/components/MhdLeaveTypeLibraryPage'),
-  'MhdLeaveTypeLibraryPage',
-);
-const MhdLeavePolicySettingsPage = lazyPage(
-  () => import('@/features/leaves/components/MhdLeavePolicySettingsPage'),
-  'MhdLeavePolicySettingsPage',
-);
-const MhdLeaveCaseDetailPage = lazyPage(
-  () => import('@/features/leaves/components/MhdLeaveCaseDetailPage'),
-  'MhdLeaveCaseDetailPage',
-);
-const MhdLeaveIntakeWizard = lazyPage(
-  () => import('@/features/leaves/components/MhdLeaveIntakeWizard'),
-  'MhdLeaveIntakeWizard',
-);
-const MhdLeaveCaseMessagesPage = lazyPage(
-  () => import('@/features/messaging/components/MhdLeaveCaseMessagesPage'),
-  'MhdLeaveCaseMessagesPage',
-);
-const MhdLeaveCaseCorrespondencePage = lazyPage(
-  () => import('@/features/correspondence/components/MhdLeaveCaseCorrespondencePage'),
-  'MhdLeaveCaseCorrespondencePage',
-);
-const MhdAccommodationIntakeWizard = lazyPage(
-  () => import('@/features/accommodations/components/MhdAccommodationIntakeWizard'),
-  'MhdAccommodationIntakeWizard',
-);
-const MhdAccommodationsPage = lazyPage(
-  () => import('@/features/accommodations/components/MhdAccommodationsPage'),
-  'MhdAccommodationsPage',
-);
-const MhdAccommodationOptionCatalogPage = lazyPage(
-  () => import('@/features/accommodations/components/MhdAccommodationOptionCatalogPage'),
-  'MhdAccommodationOptionCatalogPage',
-);
-const MhdAccommodationCaseDetailPage = lazyPage(
-  () => import('@/features/accommodations/components/MhdAccommodationCaseDetailPage'),
-  'MhdAccommodationCaseDetailPage',
-);
-const MhdCertificatesPage = lazyPage(
-  () => import('@/features/certificates/components/MhdCertificatesPage'),
-  'MhdCertificatesPage',
-);
-const MhdAccommodationCaseMessagesPage = lazyPage(
-  () => import('@/features/messaging/components/MhdAccommodationCaseMessagesPage'),
-  'MhdAccommodationCaseMessagesPage',
-);
-const MhdAccommodationCaseCorrespondencePage = lazyPage(
-  () => import('@/features/correspondence/components/MhdAccommodationCaseCorrespondencePage'),
-  'MhdAccommodationCaseCorrespondencePage',
-);
-const MhdSafetyModulePage = lazyPage(
-  () => import('@/features/safety/components/MhdSafetyModulePage'),
-  'MhdSafetyModulePage',
-);
-const MhdOshaAnnualSummaryPage = lazyPage(
-  () => import('@/features/safety/components/MhdOshaAnnualSummaryPage'),
-  'MhdOshaAnnualSummaryPage',
-);
-const MhdInvestigationsPage = lazyPage(
-  () => import('@/features/investigations/components/MhdInvestigationsPage'),
-  'MhdInvestigationsPage',
-);
-const MhdInvestigationCaseDetailPage = lazyPage(
-  () => import('@/features/investigations/components/MhdInvestigationCaseDetailPage'),
-  'MhdInvestigationCaseDetailPage',
-);
-const MhdGrievancesPage = lazyPage(
-  () => import('@/features/grievances/components/MhdGrievancesPage'),
-  'MhdGrievancesPage',
-);
-const MhdGrievanceDetailPage = lazyPage(
-  () => import('@/features/grievances/components/MhdGrievanceDetailPage'),
-  'MhdGrievanceDetailPage',
-);
-const MhdMyGrievancesPage = lazyPage(
-  () => import('@/features/grievances/components/MhdMyGrievancesPage'),
-  'MhdMyGrievancesPage',
-);
-const MhdTrainingPage = lazyPage(
-  () => import('@/features/training/components/MhdTrainingPage'),
-  'MhdTrainingPage',
-);
-const MhdMyTrainingRoutePage = lazyPage(
-  () => import('@/features/training/components/MhdMyTrainingRoutePage'),
-  'MhdMyTrainingRoutePage',
-);
-const MhdTrainingCourseShellPage = lazyPage(
-  () => import('@/features/training/components/MhdTrainingCourseShellPage'),
-  'MhdTrainingCourseShellPage',
-);
-const MhdTrainingCurriculaPage = lazyPage(
-  () => import('@/features/training/components/MhdTrainingCurriculaPage'),
-  'MhdTrainingCurriculaPage',
-);
-const MhdTrainingProgramsPage = lazyPage(
-  () => import('@/features/training/components/MhdTrainingProgramsPage'),
-  'MhdTrainingProgramsPage',
-);
-const MhdTrainingTemplatesPage = lazyPage(
-  () => import('@/features/training/components/MhdTrainingTemplatesPage'),
-  'MhdTrainingTemplatesPage',
-);
-const MhdTrainingLeaderboardPage = lazyPage(
-  () => import('@/features/training/components/MhdTrainingLeaderboardPage'),
-  'MhdTrainingLeaderboardPage',
-);
-const MhdAssessmentAdminPage = lazyPage(
-  () => import('@/features/assessments/components/MhdAssessmentAdminPage'),
-  'MhdAssessmentAdminPage',
-);
-const MhdIltSessionAdminPage = lazyPage(
-  () => import('@/features/training/components/MhdIltSessionAdminPage'),
-  'MhdIltSessionAdminPage',
-);
-const MhdComplianceAdminPage = lazyPage(
-  () => import('@/features/training/components/MhdComplianceAdminPage'),
-  'MhdComplianceAdminPage',
-);
-const MhdEngagementAdminPage = lazyPage(
-  () => import('@/features/training/components/MhdEngagementAdminPage'),
-  'MhdEngagementAdminPage',
-);
-const MhdLifecycleAccessAdminPage = lazyPage(
-  () => import('@/features/training/components/MhdLifecycleAccessAdminPage'),
-  'MhdLifecycleAccessAdminPage',
-);
-const MhdTrainingCourseDetailPage = lazyPage(
-  () => import('@/features/training/components/MhdTrainingCourseDetailPage'),
-  'MhdTrainingCourseDetailPage',
-);
-const MhdHandbookNewPage = lazyPage(
-  () => import('@/features/handbook/components/MhdHandbookNewPage'),
-  'MhdHandbookNewPage',
-);
-const MhdHandbooksPage = lazyPage(
-  () => import('@/features/handbook/components/MhdHandbooksPage'),
-  'MhdHandbooksPage',
-);
-const MhdHandbookSectionLibraryPage = lazyPage(
-  () => import('@/features/handbook/components/MhdHandbookSectionLibraryPage'),
-  'MhdHandbookSectionLibraryPage',
-);
-const MhdHandbookDetailPage = lazyPage(
-  () => import('@/features/handbook/components/MhdHandbookDetailPage'),
-  'MhdHandbookDetailPage',
-);
-const MhdMyHandbooksRoutePage = lazyPage(
-  () => import('@/features/handbook/components/MhdMyHandbooksRoutePage'),
-  'MhdMyHandbooksRoutePage',
-);
-const MhdChecklistLibraryPage = lazyPage(
-  () => import('@/features/checklists/components/MhdChecklistLibraryPage'),
-  'MhdChecklistLibraryPage',
-);
-const MhdMyChecklistsPage = lazyPage(
-  () => import('@/features/checklists/components/MhdMyChecklistsPage'),
-  'MhdMyChecklistsPage',
-);
-const MhdChecklistInstanceDetailPage = lazyPage(
-  () => import('@/features/checklists/components/MhdChecklistInstanceDetailPage'),
-  'MhdChecklistInstanceDetailPage',
-);
-const MhdPolicyLibraryPage = lazyPage(
-  () => import('@/features/policies/components/MhdPolicyLibraryPage'),
-  'MhdPolicyLibraryPage',
-);
-const MhdMyPoliciesPage = lazyPage(
-  () => import('@/features/policies/components/MhdMyPoliciesPage'),
-  'MhdMyPoliciesPage',
-);
-const MhdMemorandumsPage = lazyPage(
-  () => import('@/features/memorandums/components/MhdMemorandumsPage'),
-  'MhdMemorandumsPage',
-);
-const MhdMyMemorandumsPage = lazyPage(
-  () => import('@/features/memorandums/components/MhdMyMemorandumsPage'),
-  'MhdMyMemorandumsPage',
-);
-const MhdRecruitingRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdRecruitingRoutePage'),
-  'MhdRecruitingRoutePage',
-);
-const MhdRequisitionDetailRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdRequisitionDetailRoutePage'),
-  'MhdRequisitionDetailRoutePage',
-);
-const MhdRequisitionPipelineRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdRequisitionPipelineRoutePage'),
-  'MhdRequisitionPipelineRoutePage',
-);
-const MhdRequisitionInterviewGuideRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdRequisitionInterviewGuideRoutePage'),
-  'MhdRequisitionInterviewGuideRoutePage',
-);
-const MhdApplicationDetailRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdApplicationDetailRoutePage'),
-  'MhdApplicationDetailRoutePage',
-);
-const MhdApplicationCorrespondencePage = lazyPage(
-  () => import('@/features/correspondence/components/MhdApplicationCorrespondencePage'),
-  'MhdApplicationCorrespondencePage',
-);
-const MhdApplicationInterviewsRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdApplicationInterviewsRoutePage'),
-  'MhdApplicationInterviewsRoutePage',
-);
-const MhdApplicationEvaluationRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdApplicationEvaluationRoutePage'),
-  'MhdApplicationEvaluationRoutePage',
-);
-const MhdApplicationOfferRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdApplicationOfferRoutePage'),
-  'MhdApplicationOfferRoutePage',
-);
-const MhdInterviewWorksheetRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdInterviewWorksheetRoutePage'),
-  'MhdInterviewWorksheetRoutePage',
-);
-const MhdQuestionBankRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdQuestionBankRoutePage'),
-  'MhdQuestionBankRoutePage',
-);
-const MhdEeoReportRoutePage = lazyPage(
-  () => import('@/features/recruiting/components/MhdEeoReportRoutePage'),
-  'MhdEeoReportRoutePage',
-);
-const MhdApplyPage = lazyPage(
-  () => import('@/features/recruiting/requisitions/components/MhdApplyPage'),
-  'MhdApplyPage',
-);
-const MhdNotFoundPage = lazyPage(
-  () => import('@/appshell/components/MhdNotFoundPage'),
-  'MhdNotFoundPage',
-);
+const MhdDashboardPage = placeholderPage('MhdDashboardPage');
+const MhdLegalSearchPage = placeholderPage('MhdLegalSearchPage');
+const MhdKnowledgeCenterPage = placeholderPage('MhdKnowledgeCenterPage');
+const MhdKnowledgeCenterArticlePage = placeholderPage('MhdKnowledgeCenterArticlePage');
+const MhdFunctionsReferencePage = placeholderPage('MhdFunctionsReferencePage');
+const MhdKnowledgeCenterAdminEditorPage = placeholderPage('MhdKnowledgeCenterAdminEditorPage');
+const MhdKnowledgeCenterCompanyGuidancePage = placeholderPage('MhdKnowledgeCenterCompanyGuidancePage');
+const MhdKnowledgeCenterFeaturesPage = placeholderPage('MhdKnowledgeCenterFeaturesPage');
+const MhdCalculatorPage = placeholderPage('MhdCalculatorPage');
+const MhdTasksPage = placeholderPage('MhdTasksPage');
+const MhdTaskFormPage = placeholderPage('MhdTaskFormPage');
+const MhdTaskDetailPage = placeholderPage('MhdTaskDetailPage');
+const MhdSubtaskDetailPage = placeholderPage('MhdSubtaskDetailPage');
+const MhdTaskNotesPage = placeholderPage('MhdTaskNotesPage');
+const MhdActivitiesPage = placeholderPage('MhdActivitiesPage');
+const MhdCalendarPage = placeholderPage('MhdCalendarPage');
+const MhdCommandCenterPage = placeholderPage('MhdCommandCenterPage');
+const MhdActivityDetailPage = placeholderPage('MhdActivityDetailPage');
+const MhdActivityMessagesPage = placeholderPage('MhdActivityMessagesPage');
+const MhdTaskActivitiesPage = placeholderPage('MhdTaskActivitiesPage');
+const MhdTaskAttachmentsPage = placeholderPage('MhdTaskAttachmentsPage');
+const MhdTaskReportsPage = placeholderPage('MhdTaskReportsPage');
+const MhdTaskMessagesPage = placeholderPage('MhdTaskMessagesPage');
+const MhdTaskDashboardReportPage = placeholderPage('MhdTaskDashboardReportPage');
+const MhdTaskAuditPage = placeholderPage('MhdTaskAuditPage');
+const MhdAuditReportsPage = placeholderPage('MhdAuditReportsPage');
+const MhdDocumentRetentionSchedulesPage = placeholderPage('MhdDocumentRetentionSchedulesPage');
+const MhdDocumentsPage = placeholderPage('MhdDocumentsPage');
+const MhdFormsPage = placeholderPage('MhdFormsPage');
+const MhdFormDetailPage = placeholderPage('MhdFormDetailPage');
+const MhdFormBuilderPage = placeholderPage('MhdFormBuilderPage');
+const MhdFormRendererPage = placeholderPage('MhdFormRendererPage');
+const MhdFormModalRoute = placeholderPage('MhdFormModalRoute');
+const MhdFormSubmissionsPage = placeholderPage('MhdFormSubmissionsPage');
+const MhdFormLibraryPage = placeholderPage('MhdFormLibraryPage');
+const MhdPropertyPage = placeholderPage('MhdPropertyPage');
+const MhdPropertyDetailPage = placeholderPage('MhdPropertyDetailPage');
+const MhdEsignaturePage = placeholderPage('MhdEsignaturePage');
+const MhdEsignatureDetailPage = placeholderPage('MhdEsignatureDetailPage');
+const MhdPublicSigningPage = placeholderPage('MhdPublicSigningPage');
+const MhdCertificateVerificationPage = placeholderPage('MhdCertificateVerificationPage');
+const MhdCommunicationsPage = placeholderPage('MhdCommunicationsPage');
+const MhdAnnouncementsPage = placeholderPage('MhdAnnouncementsPage');
+const MhdAnnouncementFormPage = placeholderPage('MhdAnnouncementFormPage');
+const MhdAnnouncementDetailPage = placeholderPage('MhdAnnouncementDetailPage');
+const MhdMessagingPage = placeholderPage('MhdMessagingPage');
+const MhdCorrespondenceInboxPage = placeholderPage('MhdCorrespondenceInboxPage');
+const MhdCorrespondenceAliasSettingsPage = placeholderPage('MhdCorrespondenceAliasSettingsPage');
+const MhdSystemAlertsPage = placeholderPage('MhdSystemAlertsPage');
+const MhdAutomationsPage = placeholderPage('MhdAutomationsPage');
+const MhdCategoryLandingPage = placeholderPage('MhdCategoryLandingPage');
+const MhdWizardsPage = placeholderPage('MhdWizardsPage');
+const MhdAutomationRuleDetailPage = placeholderPage('MhdAutomationRuleDetailPage');
+const MhdAutomationRunDetailPage = placeholderPage('MhdAutomationRunDetailPage');
+const MhdAdminSettingsPage = placeholderPage('MhdAdminSettingsPage');
+const MhdLabPage = placeholderPage('MhdLabPage');
+const MhdEmployeeFilesPage = placeholderPage('MhdEmployeeFilesPage');
+const MhdEmployeeFileCabinetPage = placeholderPage('MhdEmployeeFileCabinetPage');
+const MhdEmployeeFileRequirementsPage = placeholderPage('MhdEmployeeFileRequirementsPage');
+const MhdEmployeeFileNewRecordPage = placeholderPage('MhdEmployeeFileNewRecordPage');
+const MhdPeoplePage = placeholderPage('MhdPeoplePage');
+const MhdOrgChartPage = placeholderPage('MhdOrgChartPage');
+const MhdPersonFormPage = placeholderPage('MhdPersonFormPage');
+const MhdPersonDetailPage = placeholderPage('MhdPersonDetailPage');
+const MhdUsersPage = placeholderPage('MhdUsersPage');
+const MhdUserInvitePage = placeholderPage('MhdUserInvitePage');
+const MhdUserDetailPage = placeholderPage('MhdUserDetailPage');
+const MhdUserFormPage = placeholderPage('MhdUserFormPage');
+const MhdCompaniesPage = placeholderPage('MhdCompaniesPage');
+const MhdCompanyFormPage = placeholderPage('MhdCompanyFormPage');
+const MhdCompanyDetailPage = placeholderPage('MhdCompanyDetailPage');
+const MhdApprovalsPage = placeholderPage('MhdApprovalsPage');
+const MhdApprovalDetailPage = placeholderPage('MhdApprovalDetailPage');
+const MhdPerformancePage = placeholderPage('MhdPerformancePage');
+const MhdReviewDetailPage = placeholderPage('MhdReviewDetailPage');
+const MhdCoachingPlanDetailPage = placeholderPage('MhdCoachingPlanDetailPage');
+const MhdFeedbackInvitationsPage = placeholderPage('MhdFeedbackInvitationsPage');
+const MhdReviewTemplatesPage = placeholderPage('MhdReviewTemplatesPage');
+const MhdFeedbackSettingsPage = placeholderPage('MhdFeedbackSettingsPage');
+const MhdOnboardingIndexPage = placeholderPage('MhdOnboardingIndexPage');
+const MhdOnboardingPersonPage = placeholderPage('MhdOnboardingPersonPage');
+const MhdOffboardingPage = placeholderPage('MhdOffboardingPage');
+const MhdOffboardingCaseDetailPage = placeholderPage('MhdOffboardingCaseDetailPage');
+const MhdConductPage = placeholderPage('MhdConductPage');
+const MhdConductCaseDetailPage = placeholderPage('MhdConductCaseDetailPage');
+const MhdSchedulePage = placeholderPage('MhdSchedulePage');
+const MhdScheduleTemplatesPage = placeholderPage('MhdScheduleTemplatesPage');
+const MhdScheduleTemplatePage = placeholderPage('MhdScheduleTemplatePage');
+const MhdAttendancePage = placeholderPage('MhdAttendancePage');
+const MhdAttendancePolicyPage = placeholderPage('MhdAttendancePolicyPage');
+const MhdJobsPage = placeholderPage('MhdJobsPage');
+const MhdJobDescriptionWizard = placeholderPage('MhdJobDescriptionWizard');
+const MhdCompensationClassificationWizard = placeholderPage('MhdCompensationClassificationWizard');
+const MhdContractorClassificationWizard = placeholderPage('MhdContractorClassificationWizard');
+const MhdCompetencyLibraryPage = placeholderPage('MhdCompetencyLibraryPage');
+const MhdJobDescriptionDisclaimersPage = placeholderPage('MhdJobDescriptionDisclaimersPage');
+const MhdJobDetailPage = placeholderPage('MhdJobDetailPage');
+const MhdMyJobPage = placeholderPage('MhdMyJobPage');
+const MhdMileagePage = placeholderPage('MhdMileagePage');
+const MhdMileageClaimDetailPage = placeholderPage('MhdMileageClaimDetailPage');
+const MhdLeavesPage = placeholderPage('MhdLeavesPage');
+const MhdLeaveTypeLibraryPage = placeholderPage('MhdLeaveTypeLibraryPage');
+const MhdLeavePolicySettingsPage = placeholderPage('MhdLeavePolicySettingsPage');
+const MhdLeaveCaseDetailPage = placeholderPage('MhdLeaveCaseDetailPage');
+const MhdLeaveIntakeWizard = placeholderPage('MhdLeaveIntakeWizard');
+const MhdLeaveCaseMessagesPage = placeholderPage('MhdLeaveCaseMessagesPage');
+const MhdLeaveCaseCorrespondencePage = placeholderPage('MhdLeaveCaseCorrespondencePage');
+const MhdAccommodationIntakeWizard = placeholderPage('MhdAccommodationIntakeWizard');
+const MhdAccommodationsPage = placeholderPage('MhdAccommodationsPage');
+const MhdAccommodationOptionCatalogPage = placeholderPage('MhdAccommodationOptionCatalogPage');
+const MhdAccommodationCaseDetailPage = placeholderPage('MhdAccommodationCaseDetailPage');
+const MhdCertificatesPage = placeholderPage('MhdCertificatesPage');
+const MhdAccommodationCaseMessagesPage = placeholderPage('MhdAccommodationCaseMessagesPage');
+const MhdAccommodationCaseCorrespondencePage = placeholderPage('MhdAccommodationCaseCorrespondencePage');
+const MhdSafetyModulePage = placeholderPage('MhdSafetyModulePage');
+const MhdOshaAnnualSummaryPage = placeholderPage('MhdOshaAnnualSummaryPage');
+const MhdInvestigationsPage = placeholderPage('MhdInvestigationsPage');
+const MhdInvestigationCaseDetailPage = placeholderPage('MhdInvestigationCaseDetailPage');
+const MhdGrievancesPage = placeholderPage('MhdGrievancesPage');
+const MhdGrievanceDetailPage = placeholderPage('MhdGrievanceDetailPage');
+const MhdMyGrievancesPage = placeholderPage('MhdMyGrievancesPage');
+const MhdTrainingPage = placeholderPage('MhdTrainingPage');
+const MhdMyTrainingRoutePage = placeholderPage('MhdMyTrainingRoutePage');
+const MhdTrainingCourseShellPage = placeholderPage('MhdTrainingCourseShellPage');
+const MhdTrainingCurriculaPage = placeholderPage('MhdTrainingCurriculaPage');
+const MhdTrainingProgramsPage = placeholderPage('MhdTrainingProgramsPage');
+const MhdTrainingTemplatesPage = placeholderPage('MhdTrainingTemplatesPage');
+const MhdTrainingLeaderboardPage = placeholderPage('MhdTrainingLeaderboardPage');
+const MhdAssessmentAdminPage = placeholderPage('MhdAssessmentAdminPage');
+const MhdIltSessionAdminPage = placeholderPage('MhdIltSessionAdminPage');
+const MhdComplianceAdminPage = placeholderPage('MhdComplianceAdminPage');
+const MhdEngagementAdminPage = placeholderPage('MhdEngagementAdminPage');
+const MhdLifecycleAccessAdminPage = placeholderPage('MhdLifecycleAccessAdminPage');
+const MhdTrainingCourseDetailPage = placeholderPage('MhdTrainingCourseDetailPage');
+const MhdHandbookNewPage = placeholderPage('MhdHandbookNewPage');
+const MhdHandbooksPage = placeholderPage('MhdHandbooksPage');
+const MhdHandbookSectionLibraryPage = placeholderPage('MhdHandbookSectionLibraryPage');
+const MhdHandbookDetailPage = placeholderPage('MhdHandbookDetailPage');
+const MhdMyHandbooksRoutePage = placeholderPage('MhdMyHandbooksRoutePage');
+const MhdChecklistLibraryPage = placeholderPage('MhdChecklistLibraryPage');
+const MhdMyChecklistsPage = placeholderPage('MhdMyChecklistsPage');
+const MhdChecklistInstanceDetailPage = placeholderPage('MhdChecklistInstanceDetailPage');
+const MhdPolicyLibraryPage = placeholderPage('MhdPolicyLibraryPage');
+const MhdMyPoliciesPage = placeholderPage('MhdMyPoliciesPage');
+const MhdMemorandumsPage = placeholderPage('MhdMemorandumsPage');
+const MhdMyMemorandumsPage = placeholderPage('MhdMyMemorandumsPage');
+const MhdRecruitingRoutePage = placeholderPage('MhdRecruitingRoutePage');
+const MhdRequisitionDetailRoutePage = placeholderPage('MhdRequisitionDetailRoutePage');
+const MhdRequisitionPipelineRoutePage = placeholderPage('MhdRequisitionPipelineRoutePage');
+const MhdRequisitionInterviewGuideRoutePage = placeholderPage('MhdRequisitionInterviewGuideRoutePage');
+const MhdApplicationDetailRoutePage = placeholderPage('MhdApplicationDetailRoutePage');
+const MhdApplicationCorrespondencePage = placeholderPage('MhdApplicationCorrespondencePage');
+const MhdApplicationInterviewsRoutePage = placeholderPage('MhdApplicationInterviewsRoutePage');
+const MhdApplicationEvaluationRoutePage = placeholderPage('MhdApplicationEvaluationRoutePage');
+const MhdApplicationOfferRoutePage = placeholderPage('MhdApplicationOfferRoutePage');
+const MhdInterviewWorksheetRoutePage = placeholderPage('MhdInterviewWorksheetRoutePage');
+const MhdQuestionBankRoutePage = placeholderPage('MhdQuestionBankRoutePage');
+const MhdEeoReportRoutePage = placeholderPage('MhdEeoReportRoutePage');
+const MhdApplyPage = placeholderPage('MhdApplyPage');
+const MhdNotFoundPage = placeholderPage('MhdNotFoundPage');
 
 export function AppRouter() {
   return (

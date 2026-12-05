@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useMhdAuth } from '@/features/authentication/Hook';
 import { mhdCanAccessRoute, mhdIsRouteComingSoon } from './mhdRouteAccess';
-import { MhdComingSoonPage } from './components/MhdComingSoonPage';
+import { MhdPlaceholderPage } from './MhdPlaceholderPage';
 
 /**
  * Route-level enforcement of MHD_ROUTE_ACCESS. MhdSidebar hiding a nav link
@@ -21,7 +21,7 @@ export function MhdRoleGuardedRoute() {
   }
 
   if (mhdIsRouteComingSoon(location.pathname, roles)) {
-    return <MhdComingSoonPage />;
+    return <MhdPlaceholderPage name="Coming soon" />;
   }
 
   return <Outlet />;

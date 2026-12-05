@@ -1,5 +1,8 @@
 import { NAV_SECTIONS } from './mhdNavSections';
-import type { MhdBreadcrumbItem } from './components/MhdBreadcrumb';
+export interface MhdBreadcrumbItem {
+  label: string;
+  to?: string;
+}
 
 /**
  * The location trail for a routed nav destination: category landing page,
