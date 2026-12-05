@@ -3308,3 +3308,73 @@ html .recpage .mb:has(.efscr) .efscr {
 .tree h6 * {
   color: #060606;
 }
+
+/* Persona ("View As") switcher in the header and the banner shown while viewing as another role. */
+.persona-banner {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: var(--ac);
+  color: var(--aci);
+  font-size: 13px;
+}
+.persona-banner button {
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: var(--r);
+  font-weight: 600;
+}
+.top .btn.persona {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.persona-k {
+  font: 600 10px var(--hf);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.persona-menu {
+  padding: 12px;
+  gap: 8px;
+}
+.persona-menu > small {
+  font: 600 10px var(--hf);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.persona-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+}
+.persona-list button {
+  padding: 7px 10px;
+  border-radius: var(--r);
+}
+.persona-list button:hover {
+  background: var(--hi);
+}
+.persona-list button.on {
+  background: var(--ac);
+  color: var(--aci);
+}
+.persona-company {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--ln);
+  padding-top: 8px;
+}
+.persona-error {
+  margin: 0;
+  color: var(--bad, #b42318);
+  font-size: 12px;
+}

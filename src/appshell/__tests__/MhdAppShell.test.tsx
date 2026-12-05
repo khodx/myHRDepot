@@ -9,7 +9,13 @@ const mockRoles = vi.hoisted(() => ({ current: ['Employee'] as string[] }));
 vi.mock('@/features/authentication/Hook', () => ({
   useMhdAuth: () => ({
     roles: mockRoles.current,
-    profile: { displayName: 'Isabel Fontaine', email: 'isabel@example.com' },
+    profile: {
+      displayName: 'Isabel Fontaine',
+      email: 'isabel@example.com',
+      realIsAdmin: false,
+      realRoleNames: mockRoles.current,
+      impersonation: { isImpersonating: false, role: null, companyName: null },
+    },
     signOut: vi.fn(),
   }),
 }));
