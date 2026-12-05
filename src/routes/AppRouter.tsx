@@ -9,6 +9,8 @@ import { MhdLoginPage } from '@/appshell/MhdLoginPage';
 import { MhdModulePlaceholderPage } from '@/appshell/MhdModulePlaceholderPage';
 import { MhdRouteGuard } from '@/appshell/MhdRouteGuard';
 import { MHD_NAV_GROUPS } from '@/appshell/mhdNav';
+import { MhdCompaniesPage } from '@/features/companies/components/MhdCompaniesPage';
+import { MhdCompanyRecordPage } from '@/features/companies/components/MhdCompanyRecordPage';
 
 export function AppRouter() {
   const modules = MHD_NAV_GROUPS.flatMap((group) => group.items);
@@ -23,6 +25,10 @@ export function AppRouter() {
           <Route element={<MhdAppShell />}>
             <Route element={<MhdRouteGuard />}>
               <Route index element={<MhdAppsHomePage />} />
+              <Route path="companies" element={<MhdCompaniesPage />} />
+              <Route path="companies/new" element={<MhdCompanyRecordPage />} />
+              <Route path="companies/:companyId" element={<MhdCompanyRecordPage />} />
+              <Route path="companies/:companyId/edit" element={<MhdCompanyRecordPage />} />
               {modules.map((item) => (
                 <Route
                   key={item.path}
