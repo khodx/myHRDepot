@@ -11,6 +11,8 @@ import { MhdRouteGuard } from '@/appshell/MhdRouteGuard';
 import { MHD_NAV_GROUPS } from '@/appshell/mhdNav';
 import { MhdCompaniesPage } from '@/features/companies/components/MhdCompaniesPage';
 import { MhdCompanyRecordPage } from '@/features/companies/components/MhdCompanyRecordPage';
+import { MhdActivitiesPage } from '@/features/activities/components/MhdActivitiesPage';
+import { MhdActivityRecordPage } from '@/features/activities/components/MhdActivityRecordPage';
 import { MhdPeoplePage } from '@/features/people/components/MhdPeoplePage';
 import { MhdPersonRecordPage } from '@/features/people/components/MhdPersonRecordPage';
 import { MhdUsersPage } from '@/features/users/components/MhdUsersPage';
@@ -33,6 +35,8 @@ export function AppRouter() {
               <Route path="companies/new" element={<MhdCompanyRecordPage />} />
               <Route path="companies/:companyId" element={<MhdCompanyRecordPage />} />
               <Route path="companies/:companyId/edit" element={<MhdCompanyRecordPage />} />
+              <Route path="activities" element={<MhdActivitiesPage />} />
+              <Route path="activities/:activityId" element={<MhdActivityRecordPage />} />
               <Route path="people" element={<MhdPeoplePage />} />
               <Route path="people/:personId" element={<MhdPersonRecordPage />} />
               <Route path="users" element={<MhdUsersPage />} />
