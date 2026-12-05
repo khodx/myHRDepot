@@ -31,11 +31,11 @@ describe('MhdCommandPalette', () => {
       </MemoryRouter>,
     );
 
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'cal' } });
-    expect(screen.getByRole('button', { name: /^Calendar/ })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'tas' } });
+    expect(screen.getByRole('button', { name: /^Tasks/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Activities/ })).not.toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Enter' });
-    expect(screen.getByTestId('location')).toHaveTextContent('/calendar');
+    expect(screen.getByTestId('location')).toHaveTextContent('/tasks');
   });
 
   it('closes with Escape', () => {
