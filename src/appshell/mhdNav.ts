@@ -28,40 +28,11 @@ export const MHD_NAV_GROUPS: MhdNavGroup[] = [
     items: [
       { key: 'activities', label: 'Activities', path: '/activities', icon: 'activities' },
       { key: 'tasks', label: 'Tasks', path: '/tasks', icon: 'tasks' },
-      { key: 'calendar', label: 'Calendar', path: '/calendar', icon: 'calendar' },
-      {
-        key: 'communications',
-        label: 'Communications',
-        path: '/communications',
-        icon: 'communications',
-      },
-    ],
-  },
-  {
-    label: 'Time & Cases',
-    items: [
-      { key: 'attendance', label: 'Attendance Tracking', path: '/attendance', icon: 'attendance' },
-      { key: 'conduct', label: 'Corrective Action', path: '/conduct', icon: 'corrective-action' },
-    ],
-  },
-  {
-    label: 'Records',
-    items: [
-      { key: 'documents', label: 'Documents', path: '/documents', icon: 'documents' },
-      { key: 'attachments', label: 'Attachments', path: '/attachments', icon: 'attachments' },
-      { key: 'esignature', label: 'E-Signature', path: '/esignature', icon: 'e-signature' },
-    ],
-  },
-  {
-    label: 'Oversight',
-    items: [
-      { key: 'audit', label: 'Audit', path: '/audit-reports', icon: 'audit' },
-      { key: 'compliance', label: 'Compliance', path: '/compliance', icon: 'compliance' },
     ],
   },
   {
     label: 'Security',
-    items: [{ key: 'security', label: 'Security', path: '/users', icon: 'security' }],
+    items: [{ key: 'users', label: 'Users', path: '/users', icon: 'users' }],
   },
 ];
 

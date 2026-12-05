@@ -7,18 +7,11 @@ describe('mhdNav', () => {
     expect(MHD_NAV_GROUPS.map((group) => group.label)).toEqual([
       'People & Company',
       'Work',
-      'Time & Cases',
-      'Records',
-      'Oversight',
       'Security',
     ]);
     expect(MHD_NAV_GROUPS[0].items.map((item) => item.label)).toEqual(['Company', 'People']);
-    expect(MHD_NAV_GROUPS[1].items.map((item) => item.label)).toEqual([
-      'Activities',
-      'Tasks',
-      'Calendar',
-      'Communications',
-    ]);
+    expect(MHD_NAV_GROUPS[1].items.map((item) => item.label)).toEqual(['Activities', 'Tasks']);
+    expect(MHD_NAV_GROUPS[2].items.map((item) => item.label)).toEqual(['Users']);
   });
 
   it('filters restricted items and drops empty groups', () => {
