@@ -448,6 +448,32 @@ export const mhdPersonService = {
     return row ? mapPersonEmploymentStateRow(row) : null;
   },
 
+  /** Every person's open (effective_to is null) employment state in one paged read, keyed by
+   *  person id. Used by list screens so they never issue one query per row. */
+  async listCurrentEmploymentStates(): Promise<Record<string, string>> {
+    const pageSize = 1000;
+    const states: Record<string, string> = {};
+
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await supabaseClient
+        .from('person_employment_states')
+        .select('person_id, state')
+        .is('effective_to', null)
+        .order('person_id')
+        .range(from, from + pageSize - 1);
+
+      if (error) {
+        throw new Error(`Unable to load employment states: ${error.message}`);
+      }
+
+      (data ?? []).forEach((row) => {
+        states[row.person_id] = row.state;
+      });
+
+      if ((data?.length ?? 0) < pageSize) return states;
+    }
+  },
+
   /** Uploads to the private person-photos bucket, then links it via
    *  mhd_set_person_photo (the sole write path — see 0156_person_photos.sql).
    *  Deletes `previousPhotoPath`'s object afterward so replacing a photo
