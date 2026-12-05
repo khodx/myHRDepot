@@ -20,6 +20,10 @@ export interface MhdCompany {
   industry: string | null;
   employeeCount: number | null;
   headquartersLocation: string | null;
+  // Company-level main email/phone (contact_methods rows with entity_type 'COMPANY', migration 0416), not tied to a
+  // person. Loaded by listCompanies only; absent on single-company reads and on create/update results.
+  primaryEmail?: string | null;
+  primaryPhone?: string | null;
   createdAt: string;
   // Nullable: the one platform-internal "SimplyHR" company row is
   // migration-seeded, not created through mhd_create_company, so it has no

@@ -48,6 +48,48 @@ function mapCompanyRow(row: MhdCompanyRow): MhdCompany {
   };
 }
 
+type MhdCompanyContactRow = {
+  entity_id: string;
+  contact_type: string;
+  contact_value: string;
+};
+
+// PostgREST puts `in (...)` filters in the URL, so look contacts up in bounded chunks rather than one huge request.
+const COMPANY_CONTACT_LOOKUP_CHUNK_SIZE = 100;
+
+async function loadCompanyPrimaryContacts(
+  companyIds: string[],
+): Promise<Map<string, { email: string | null; phone: string | null }>> {
+  const contacts = new Map<string, { email: string | null; phone: string | null }>();
+
+  for (let start = 0; start < companyIds.length; start += COMPANY_CONTACT_LOOKUP_CHUNK_SIZE) {
+    const chunk = companyIds.slice(start, start + COMPANY_CONTACT_LOOKUP_CHUNK_SIZE);
+    const { data, error } = await supabaseClient
+      .from('contact_methods')
+      .select('entity_id, contact_type, contact_value')
+      .eq('entity_type', 'COMPANY')
+      .eq('is_primary', true)
+      .in('entity_id', chunk)
+      .returns<MhdCompanyContactRow[]>();
+
+    if (error) {
+      throw new Error(`Unable to load company contacts: ${error.message}`);
+    }
+
+    for (const row of data ?? []) {
+      const entry = contacts.get(row.entity_id) ?? { email: null, phone: null };
+      if (row.contact_type === 'EMAIL') {
+        entry.email = row.contact_value;
+      } else if (row.contact_type === 'PHONE') {
+        entry.phone = row.contact_value;
+      }
+      contacts.set(row.entity_id, entry);
+    }
+  }
+
+  return contacts;
+}
+
 export const mhdCompanyService = {
   async listCompanies(filters: MhdCompanyListFilters): Promise<MhdCompany[]> {
     let query = supabaseClient
@@ -66,7 +108,14 @@ export const mhdCompanyService = {
       throw new Error(`Unable to load companies: ${error.message}`);
     }
 
-    return (data ?? []).map(mapCompanyRow);
+    const companies = (data ?? []).map(mapCompanyRow);
+    const contacts = await loadCompanyPrimaryContacts(companies.map((company) => company.id));
+
+    return companies.map((company) => ({
+      ...company,
+      primaryEmail: contacts.get(company.id)?.email ?? null,
+      primaryPhone: contacts.get(company.id)?.phone ?? null,
+    }));
   },
 
   async getCompanyById(companyId: string): Promise<MhdCompany> {

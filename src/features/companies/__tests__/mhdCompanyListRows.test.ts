@@ -32,6 +32,12 @@ describe('mhdCompanyToListRow', () => {
     });
   });
 
+  it('shows the company primary phone and email when present', () => {
+    expect(
+      mhdCompanyToListRow({ ...company, primaryPhone: '(619) 555-0117', primaryEmail: 'hr@acme.example.com' }).cells,
+    ).toEqual({ name: 'Acme Inc.', address: 'Seattle', phone: '(619) 555-0117', email: 'hr@acme.example.com' });
+  });
+
   it('omits missing detail parts and uses placeholders when needed', () => {
     expect(
       mhdCompanyToListRow({
