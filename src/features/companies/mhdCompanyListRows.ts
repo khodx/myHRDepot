@@ -29,12 +29,12 @@ export function mhdCompanyToListRow(company: MhdCompany): MhdListRow {
     stage: 'done',
     date: mhdFormatDate(company.createdAt),
     owner: '—',
-    // The companies table stores one free-text location and no phone or email.
+    // Address is the company's free-text headquarters location; phone and email are its primary COMPANY contact_methods.
     cells: {
       name: company.companyName,
       address: company.headquartersLocation || '—',
-      phone: '—',
-      email: '—',
+      phone: company.primaryPhone || '—',
+      email: company.primaryEmail || '—',
     },
   };
 }

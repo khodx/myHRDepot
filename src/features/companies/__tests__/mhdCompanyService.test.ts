@@ -5,11 +5,13 @@ import { mhdCompanyService } from '../Service';
 const { returnsMock, fromMock } = vi.hoisted(() => {
   const returnsMock = vi.fn();
   const singleMock = vi.fn();
+  const inMock = vi.fn((): unknown => ({ returns: returnsMock }));
   const orderMock = vi.fn((): unknown => ({ returns: returnsMock, eq: eqMock, ilike: ilikeMock }));
   const eqMock = vi.fn((): unknown => ({
     order: orderMock,
     returns: returnsMock,
     eq: eqMock,
+    in: inMock,
     ilike: ilikeMock,
   }));
   const ilikeMock = vi.fn((): unknown => ({
@@ -60,10 +62,20 @@ describe('mhdCompanyService', () => {
       error: null,
     });
 
+    returnsMock.mockResolvedValueOnce({
+      data: [
+        { entity_id: '01HZXCOMPANY00000000000001', contact_type: 'EMAIL', contact_value: 'hr@missionpediatrics.example.com' },
+        { entity_id: '01HZXCOMPANY00000000000001', contact_type: 'PHONE', contact_value: '(512) 555-0142' },
+      ],
+      error: null,
+    });
+
     const companies = await mhdCompanyService.listCompanies({ searchTerm: '' });
 
     expect(companies).toEqual([
       {
+        primaryEmail: 'hr@missionpediatrics.example.com',
+        primaryPhone: '(512) 555-0142',
         id: '01HZXCOMPANY00000000000001',
         referenceId: 'COMP-000001',
         companyName: 'Mission Pediatrics',
