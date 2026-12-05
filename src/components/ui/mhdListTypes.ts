@@ -1,4 +1,16 @@
+import type { ReactNode } from 'react';
+
 export type MhdListStage = 'act' | 'open' | 'done';
+
+export type MhdRecordView = {
+  id: string;
+  title: string;
+  subtitle: string;
+  statusLabel: string;
+  stage: MhdListStage;
+  overview: { label: string; value: ReactNode }[];
+  nextStep?: string;
+};
 
 export type MhdListRow = {
   id: string;
