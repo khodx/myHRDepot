@@ -27,7 +27,7 @@ export function MhdOverviewCards({ overview, nextStep }: MhdOverviewCardsProps) 
             {overview.map((item) => (
               <div key={item.label}>
                 <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
+                <dd style={{ overflowWrap: 'anywhere' }}>{item.value}</dd>
               </div>
             ))}
           </dl>
@@ -60,6 +60,8 @@ export type MhdRecordPageProps = {
   onCancel: () => void;
   canEdit: boolean;
   canDelete: boolean;
+  /** Module-specific buttons rendered in the action bar before Edit/Delete. */
+  extraActions?: ReactNode;
 };
 
 export function MhdRecordPage({
@@ -77,6 +79,7 @@ export function MhdRecordPage({
   onCancel,
   canEdit,
   canDelete,
+  extraActions,
 }: MhdRecordPageProps) {
   const navigate = useNavigate();
   const [selectedTab, setSelectedTab] = useState<string | null>(null);
@@ -148,6 +151,7 @@ export function MhdRecordPage({
             </div>
           </div>
           <div className="macts">
+            {extraActions}
             {canEdit && (
               <MhdButton className="s" onClick={onEdit}>
                 Edit
