@@ -38,6 +38,14 @@ export function useMhdPeoplePicker(companyId: string | null) {
   });
 }
 
+export function useMhdPerson(personId: string) {
+  return useQuery({
+    queryKey: ['mhd-people', 'detail', personId] as const,
+    queryFn: () => mhdPersonService.getPersonById(personId),
+    enabled: personId.length > 0,
+  });
+}
+
 export function useMhdDirectReports(personId: string | null) {
   return useQuery({
     queryKey: mhdPeopleQueryKeys.directReports(personId),
@@ -50,6 +58,15 @@ export function useMhdOrgChart(companyId: string | null) {
   return useQuery({
     queryKey: mhdPeopleQueryKeys.orgChart(companyId),
     queryFn: () => mhdPersonService.listOrgChart(companyId),
+  });
+}
+
+/** Current employment state for every person, keyed by person id (one query for list screens). */
+export function useMhdCurrentEmploymentStates() {
+  return useQuery({
+    queryKey: ['mhd-people', 'current-employment-states'] as const,
+    queryFn: () => mhdPersonService.listCurrentEmploymentStates(),
+    staleTime: 60_000,
   });
 }
 
