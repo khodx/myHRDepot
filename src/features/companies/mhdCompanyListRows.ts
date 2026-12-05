@@ -1,7 +1,15 @@
 import { mhdFormatDate } from '@/utils/mhdDateFormat';
 
 import type { MhdCompany } from './Types';
-import type { MhdListRow } from '@/components/ui/mhdListTypes';
+import type { MhdListColumn, MhdListRow } from '@/components/ui/mhdListTypes';
+
+export const mhdCompanyColumns: MhdListColumn[] = [
+  { key: 'name', label: 'Company Name', link: true },
+  { key: 'address', label: 'Address' },
+  { key: 'phone', label: 'Phone Number' },
+  { key: 'email', label: 'Email' },
+  { key: 'status', label: 'Status', kind: 'status' },
+];
 
 function companyDetail(company: MhdCompany): string {
   const details = [
@@ -21,6 +29,13 @@ export function mhdCompanyToListRow(company: MhdCompany): MhdListRow {
     stage: 'done',
     date: mhdFormatDate(company.createdAt),
     owner: '—',
+    // The companies table stores one free-text location and no phone or email.
+    cells: {
+      name: company.companyName,
+      address: company.headquartersLocation || '—',
+      phone: '—',
+      email: '—',
+    },
   };
 }
 

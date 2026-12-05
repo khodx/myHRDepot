@@ -39,6 +39,13 @@ describe('mhdPersonToListRow', () => {
       stage: 'done',
       date: mhdFormatDate(person.createdAt),
       owner: 'Manager One',
+      cells: {
+        company: 'Acme Inc.',
+        name: 'Ada Lovelace',
+        address: '—',
+        phone: '—',
+        email: 'ada@example.com',
+      },
     });
   });
 

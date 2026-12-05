@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { MhdListPage } from '@/components/ui/MhdListPage';
 import { useMhdCompanies } from '../Hook';
-import { mhdCompaniesToListRows } from '../mhdCompanyListRows';
+import { mhdCompanyColumns, mhdCompaniesToListRows } from '../mhdCompanyListRows';
 
 export function MhdCompaniesPage() {
   const navigate = useNavigate();
@@ -16,6 +16,7 @@ export function MhdCompaniesPage() {
   return (
     <MhdListPage
       title="Company"
+      columns={mhdCompanyColumns}
       rows={mhdCompaniesToListRows(companiesQuery.data ?? [])}
       isLoading={companiesQuery.isLoading}
       errorMessage={errorMessage}

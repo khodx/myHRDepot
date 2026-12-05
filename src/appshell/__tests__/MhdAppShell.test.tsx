@@ -59,4 +59,25 @@ describe('MhdAppShell', () => {
     fireEvent.click(menu.getByRole('button', { name: 'Activities' }));
     expect(screen.getByTestId('location')).toHaveTextContent('/activities');
   });
+
+  it('opens the Apps button as a modal of module tiles instead of navigating', () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/people']}>
+        <Routes>
+          <Route element={<MhdAppShell />}>
+            <Route path="*" element={<Location />} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(
+      within(container.querySelector('.tree') as HTMLElement).getByTitle('Open all apps'),
+    );
+    const dialog = screen.getByRole('dialog', { name: 'All apps' });
+    expect(screen.getByTestId('location')).toHaveTextContent('/people');
+    fireEvent.click(within(dialog).getByRole('button', { name: /Tasks/ }));
+    expect(screen.queryByRole('dialog', { name: 'All apps' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('location')).toHaveTextContent('/tasks');
+  });
 });

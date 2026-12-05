@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 
 import { MhdButton } from './MhdButton';
 import { MhdStatusPill } from './MhdStatusPill';
-import type { MhdListPageProps, MhdListRow, MhdListStage } from './mhdListTypes';
+import type { MhdListColumn, MhdListPageProps, MhdListRow, MhdListStage } from './mhdListTypes';
 
 type View = 'all' | MhdListStage;
-type SortKey = 'name' | 'detail' | 'stage' | 'date' | 'owner';
+type SortKey = string;
 type Filters = { keyword: string; stages: MhdListStage[]; owner: string; month: string };
 
 const stageLabels: Record<MhdListStage, string> = {
@@ -13,6 +13,14 @@ const stageLabels: Record<MhdListStage, string> = {
   open: 'Open',
   done: 'Done',
 };
+
+const defaultColumns: MhdListColumn[] = [
+  { key: 'name', label: 'Name', link: true },
+  { key: 'detail', label: 'Detail' },
+  { key: 'stage', label: 'Status', kind: 'status' },
+  { key: 'date', label: 'Date' },
+  { key: 'owner', label: 'Owner' },
+];
 
 const initialFilters: Filters = { keyword: '', stages: [], owner: '', month: '' };
 const monthNames = [
@@ -34,6 +42,18 @@ function stageCount(rows: MhdListRow[], stage: MhdListStage) {
   return rows.filter((row) => row.stage === stage).length;
 }
 
+function sortValue(row: MhdListRow, key: string): string {
+  if (row.sortCells?.[key] !== undefined) return row.sortCells[key];
+  if (row.cells?.[key] !== undefined) return row.cells[key];
+  if (key === 'status') return row.statusLabel;
+  return String((row as Record<string, unknown>)[key] ?? '');
+}
+
+function cellText(row: MhdListRow, key: string): string {
+  if (row.cells) return row.cells[key] ?? '—';
+  return String((row as Record<string, unknown>)[key] ?? '');
+}
+
 function monthValue(date: string) {
   return date.slice(0, 2);
 }
@@ -41,6 +61,7 @@ function monthValue(date: string) {
 export function MhdListPage({
   title,
   rows,
+  columns,
   isLoading,
   errorMessage,
   onOpenRow,
@@ -48,6 +69,8 @@ export function MhdListPage({
   onEditRow,
   hasNewAction,
 }: MhdListPageProps) {
+  const tableColumns = columns ?? defaultColumns;
+  const customColumns = columns !== undefined;
   const [view, setView] = useState<View>('all');
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [draftFilters, setDraftFilters] = useState<Filters>(initialFilters);
@@ -71,7 +94,13 @@ export function MhdListPage({
     const filtered = rows.filter((row) => {
       const matchesView = view === 'all' || row.stage === view;
       const matchesKeyword =
-        !keyword || `${row.name} ${row.detail} ${row.owner}`.toLowerCase().includes(keyword);
+        !keyword ||
+        (customColumns
+          ? tableColumns.map((column) => cellText(row, column.key)).join(' ')
+          : `${row.name} ${row.detail} ${row.owner}`
+        )
+          .toLowerCase()
+          .includes(keyword);
       const matchesStage = !filters.stages.length || filters.stages.includes(row.stage);
       const matchesOwner = !filters.owner || row.owner === filters.owner;
       const matchesMonth = !filters.month || monthValue(row.date) === filters.month;
@@ -80,11 +109,11 @@ export function MhdListPage({
 
     if (!sort) return filtered;
     return [...filtered].sort((a, b) => {
-      const left = String(a[sort.key]);
-      const right = String(b[sort.key]);
+      const left = sortValue(a, sort.key);
+      const right = sortValue(b, sort.key);
       return (left < right ? -1 : left > right ? 1 : 0) * sort.direction;
     });
-  }, [filters, rows, sort, view]);
+  }, [customColumns, filters, rows, sort, tableColumns, view]);
 
   const viewRows = view === 'all' ? rows : rows.filter((row) => row.stage === view);
 
@@ -130,7 +159,7 @@ export function MhdListPage({
     }));
   };
 
-  const columnClass = (column: string) => (hiddenColumns[column] ? `hd-${column}` : undefined);
+  const shownColumns = tableColumns.filter((column) => column.link || !hiddenColumns[column.label]);
 
   return (
     <div className="view">
@@ -147,16 +176,19 @@ export function MhdListPage({
           </MhdButton>
           {columnsOpen && (
             <div className="colmenu">
-              {['Detail', 'Status', 'Date', 'Owner'].map((column) => (
-                <label key={column}>
-                  <input
-                    type="checkbox"
-                    checked={!hiddenColumns[column]}
-                    onChange={() => setColumn(column)}
-                  />{' '}
-                  {column}
-                </label>
-              ))}
+              {tableColumns
+                .filter((column) => !column.link)
+                .map((column) => column.label)
+                .map((column) => (
+                  <label key={column}>
+                    <input
+                      type="checkbox"
+                      checked={!hiddenColumns[column]}
+                      onChange={() => setColumn(column)}
+                    />{' '}
+                    {column}
+                  </label>
+                ))}
             </div>
           )}
         </span>
@@ -197,29 +229,19 @@ export function MhdListPage({
         ) : errorMessage ? (
           <div className="mu">{errorMessage}</div>
         ) : (
-          <table
-            className={`tb ${Object.keys(hiddenColumns)
-              .filter((column) => hiddenColumns[column])
-              .map((column) => `hd-${column}`)
-              .join(' ')}`}
-          >
+          <table className="tb">
             <thead>
               <tr>
                 <th className="rn">#</th>
-                {[
-                  ['Name', 'name'],
-                  ['Detail', 'detail'],
-                  ['Status', 'stage'],
-                  ['Date', 'date'],
-                  ['Owner', 'owner'],
-                ].map(([label, key]) => (
+                {shownColumns.map((column) => (
                   <th
-                    key={key}
-                    className={`c-${label} ${columnClass(label) ?? ''}`}
-                    onClick={() => changeSort(key as SortKey)}
+                    key={column.key}
+                    className={`c-${column.label.replace(/\s+/g, '')}`}
+                    style={column.width ? { width: column.width } : undefined}
+                    onClick={() => changeSort(column.key)}
                   >
-                    {label}
-                    {sortMark(key as SortKey)}
+                    {column.label}
+                    {sortMark(column.key)}
                   </th>
                 ))}
               </tr>
@@ -233,31 +255,45 @@ export function MhdListPage({
                     onClick={() => setSelectedId(row.id)}
                   >
                     <td className="rn">{index + 1}.</td>
-                    <td
-                      className={`nm c-Name ${columnClass('Name') ?? ''}`}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setSelectedId(row.id);
-                        onOpenRow(row.id);
-                      }}
-                      onDoubleClick={(event) => {
-                        event.stopPropagation();
-                        onEditRow?.(row.id);
-                      }}
-                    >
-                      {row.name}
-                    </td>
-                    <td className={`mu c-Detail ${columnClass('Detail') ?? ''}`}>{row.detail}</td>
-                    <td className={`c-Status ${columnClass('Status') ?? ''}`}>
-                      <MhdStatusPill tone={row.stage}>{row.statusLabel}</MhdStatusPill>
-                    </td>
-                    <td className={`nu c-Date ${columnClass('Date') ?? ''}`}>{row.date}</td>
-                    <td className={`c-Owner ${columnClass('Owner') ?? ''}`}>{row.owner}</td>
+                    {shownColumns.map((column) => {
+                      const cls = `c-${column.label.replace(/\s+/g, '')}`;
+                      if (column.kind === 'status') {
+                        return (
+                          <td key={column.key} className={cls}>
+                            <MhdStatusPill tone={row.stage}>{row.statusLabel}</MhdStatusPill>
+                          </td>
+                        );
+                      }
+                      if (column.link) {
+                        return (
+                          <td
+                            key={column.key}
+                            className={`nm ${cls}`}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setSelectedId(row.id);
+                              onOpenRow(row.id);
+                            }}
+                            onDoubleClick={(event) => {
+                              event.stopPropagation();
+                              onEditRow?.(row.id);
+                            }}
+                          >
+                            {cellText(row, column.key)}
+                          </td>
+                        );
+                      }
+                      return (
+                        <td key={column.key} className={`mu ${cls}`}>
+                          {cellText(row, column.key)}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="empty">
+                  <td colSpan={shownColumns.length + 1} className="empty">
                     No records match.
                   </td>
                 </tr>
