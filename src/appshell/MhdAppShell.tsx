@@ -6,6 +6,7 @@ import { MhdIcon } from '@/components/ui/MhdIcon';
 import { useMhdAuth } from '@/features/authentication/Hook';
 import { mhdClassNames } from '@/utils/mhdClassNames';
 import { MhdCommandPalette } from './MhdCommandPalette';
+import { MhdAskPanel } from './MhdAskPanel';
 import { mhdFindNavItem, mhdVisibleNavGroups, type MhdNavGroup } from './mhdNav';
 import { useMhdRecentModules } from './useMhdRecentModules';
 import { useMhdStableControlWidths } from './useMhdStableControlWidths';
@@ -34,6 +35,7 @@ export function MhdAppShell() {
   const [openGroups, setOpenGroups] = useState<string[]>(activeGroup ? [activeGroup.label] : []);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
 
   useEffect(() => {
     if (activeItem) record(activeItem.key);
@@ -83,6 +85,16 @@ export function MhdAppShell() {
           </>
         )}
         <div className="sp" />
+        <button
+          type="button"
+          className="btn ask"
+          aria-haspopup="dialog"
+          title="Ask the assistant"
+          onClick={() => setAskOpen((current) => !current)}
+        >
+          <MhdIcon name="sparkle" />
+          <span>Ask</span>
+        </button>
         <button type="button" className="cmdk" onClick={() => setPaletteOpen(true)}>
           <span>Search or jump to…</span>
           <kbd>Ctrl K</kbd>
@@ -111,6 +123,11 @@ export function MhdAppShell() {
             </div>
           </div>
         )}
+        <MhdAskPanel
+          open={askOpen}
+          onClose={() => setAskOpen(false)}
+          onNavigate={(path) => navigate(path)}
+        />
       </header>
       <div className="strip rc">
         <small>Recent</small>
