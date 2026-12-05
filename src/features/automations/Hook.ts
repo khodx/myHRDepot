@@ -1,5 +1,12 @@
+import { useCallback, useSyncExternalStore } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMhdAuth } from '@/features/authentication/Hook';
 import { mhdAutomationService } from './Service';
+import {
+  mhdReadAutomationCompany,
+  mhdSubscribeAutomationCompany,
+  mhdWriteAutomationCompany,
+} from './mhdAutomationCompanyStore';
 import type { MhdAutomationSetRuleActiveInput } from './Types';
 
 export const mhdAutomationQueryKeys = {
@@ -72,3 +79,27 @@ export function useMhdSetAutomationRuleActive(companyId: string | null) {
     },
   });
 }
+
+/**
+ * Which company the Automations list pages show. A Platform Admin who is not viewing as another role
+ * may pick any company; everyone else, and anyone viewing as another role, is fixed to their active
+ * company. The selection is a UI preference; the database still decides what the caller may read.
+ */
+export function useMhdAutomationCompanyScope() {
+  const { profile, authUserId } = useMhdAuth();
+  const canChoose = Boolean(profile?.realIsAdmin) && !profile?.impersonation.isImpersonating;
+  const stored = useSyncExternalStore(mhdSubscribeAutomationCompany, () =>
+    mhdReadAutomationCompany(authUserId),
+  );
+  const setCompanyId = useCallback(
+    (companyId: string) => mhdWriteAutomationCompany(authUserId, companyId),
+    [authUserId],
+  );
+
+  return {
+    companyId: canChoose && stored ? stored : (profile?.companyId ?? null),
+    setCompanyId,
+    canChoose,
+  };
+}
+

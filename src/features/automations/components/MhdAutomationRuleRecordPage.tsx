@@ -11,10 +11,10 @@ import { mhdAutomationRuleStage } from '../mhdAutomationListRows';
 export function MhdAutomationRuleRecordPage() {
   const navigate = useNavigate();
   const { ruleId } = useParams<{ ruleId: string }>();
-  const { roles, profile } = useMhdAuth();
+  const { roles } = useMhdAuth();
   const query = useMhdAutomationRule(ruleId ?? null);
-  const setActive = useMhdSetAutomationRuleActive(profile?.companyId ?? null);
   const rule = query.data;
+  const setActive = useMhdSetAutomationRuleActive(rule?.companyId ?? null);
   const canArm = mhdCanArmAutomations(roles);
   const errorMessage = query.error
     ? query.error.message

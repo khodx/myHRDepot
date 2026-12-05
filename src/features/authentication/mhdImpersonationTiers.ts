@@ -1,12 +1,12 @@
 import type { MhdAuthRoleName, MhdCurrentUserProfile } from './Types';
 
-export type MhdImpersonationTier = 'platform-admin' | 'client-admin' | 'hr-partner';
+export type MhdImpersonationTier = 'platform-admin' | 'hr-partner';
 
 /**
- * Mirrors the server tiers in mhd_start_impersonation (migration 0197): Platform Admin may view
- * as any of the 14 roles in any company; Client Admin as their own tier and below, forced to their
- * own company; HR Partner as their level and downward, forced to their own company. The server is
- * the authority and rejects anything outside these lists; this only decides what the UI offers.
+ * Who may use View As, and as which roles. Only HR-related roles are offered the control: Platform Admin may view as any of
+ * the 14 roles in any company; HR Partner as their level and downward, forced to their own company. The server
+ * (mhd_start_impersonation, migration 0197) is the authority and also admits Client Admin; the UI deliberately does
+ * not offer it to them. This only decides what the UI offers.
  */
 export const MHD_IMPERSONATION_ALLOWED_ROLES: Record<MhdImpersonationTier, MhdAuthRoleName[]> = {
   'platform-admin': [
@@ -18,20 +18,6 @@ export const MHD_IMPERSONATION_ALLOWED_ROLES: Record<MhdImpersonationTier, MhdAu
     'HR Specialist',
     'HR Coordinator',
     'Client Admin',
-    'Manager',
-    'Supervisor',
-    'Lead',
-    'Employee',
-    '3rd Party',
-    'Viewer',
-  ],
-  'client-admin': [
-    'Executive Leadership',
-    'Director',
-    'Client Admin',
-    'HR Admin',
-    'HR Specialist',
-    'HR Coordinator',
     'Manager',
     'Supervisor',
     'Lead',
@@ -63,7 +49,6 @@ export function mhdGetImpersonationTier(
 ): MhdImpersonationTier | null {
   if (!profile) return null;
   if (profile.realIsAdmin) return 'platform-admin';
-  if (profile.realRoleNames.includes('Client Admin')) return 'client-admin';
   if (profile.realRoleNames.includes('HR Partner')) return 'hr-partner';
   return null;
 }

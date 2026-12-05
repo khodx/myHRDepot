@@ -3378,3 +3378,24 @@ html .recpage .mb:has(.efscr) .efscr {
   color: var(--bad, #b42318);
   font-size: 12px;
 }
+
+/* Company picker in a list page's title row (Automations). */
+.company-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.company-pick span {
+  font: 600 10px var(--hf);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.company-pick select {
+  border: 1px solid var(--ln);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: var(--r);
+  padding: 6px 10px;
+  min-width: 220px;
+}

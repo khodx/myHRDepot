@@ -1,14 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 
 import { MhdListPage } from '@/components/ui/MhdListPage';
-import { useMhdAuth } from '@/features/authentication/Hook';
-import { useMhdAutomationRuns } from '../Hook';
+import { useMhdAutomationRuns, useMhdAutomationCompanyScope } from '../Hook';
+import { MhdAutomationCompanyPicker } from './MhdAutomationCompanyPicker';
 import { mhdAutomationRunColumns, mhdAutomationRunsToListRows } from '../mhdAutomationListRows';
 
 export function MhdAutomationRunsPage() {
   const navigate = useNavigate();
-  const { profile } = useMhdAuth();
-  const query = useMhdAutomationRuns(profile?.companyId ?? null);
+  const { companyId, setCompanyId, canChoose } = useMhdAutomationCompanyScope();
+  const query = useMhdAutomationRuns(companyId);
 
   return (
     <MhdListPage
@@ -18,6 +18,7 @@ export function MhdAutomationRunsPage() {
       isLoading={query.isLoading}
       errorMessage={query.error ? query.error.message : null}
       onOpenRow={(id) => navigate(`/automations/runs/${id}`)}
+      toolbar={canChoose ? <MhdAutomationCompanyPicker companyId={companyId} onChange={setCompanyId} /> : undefined}
       onNew={() => undefined}
       hasNewAction={false}
     />

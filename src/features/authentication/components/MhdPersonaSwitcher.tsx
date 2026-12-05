@@ -7,9 +7,9 @@ import type { MhdAuthRoleName, MhdImpersonationCompanyOption } from '../Types';
 
 /**
  * "View As" persona control for the top header. Offered only to accounts whose REAL role allows
- * impersonation (Platform Admin, Client Admin, HR Partner) and shows the persona being viewed.
- * A Platform Admin picks a company for any company-scoped role; the other tiers are forced to
- * their own company by the server.
+ * impersonation (Platform Admin and HR Partner) and shows the persona being viewed.
+ * A Platform Admin picks a company for any company-scoped role; an HR Partner is forced to their own
+ * company by the server.
  */
 export function MhdPersonaSwitcher() {
   const { profile, startImpersonation, endImpersonation, listCompaniesForImpersonation } =
