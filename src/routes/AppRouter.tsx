@@ -19,6 +19,10 @@ import { MhdUsersPage } from '@/features/users/components/MhdUsersPage';
 import { MhdUserRecordPage } from '@/features/users/components/MhdUserRecordPage';
 import { MhdTasksPage } from '@/features/tasks/components/MhdTasksPage';
 import { MhdTaskRecordPage } from '@/features/tasks/components/MhdTaskRecordPage';
+import { MhdAutomationsPage } from '@/features/automations/components/MhdAutomationsPage';
+import { MhdAutomationRuleRecordPage } from '@/features/automations/components/MhdAutomationRuleRecordPage';
+import { MhdAutomationRunRecordPage } from '@/features/automations/components/MhdAutomationRunRecordPage';
+import { MhdAutomationRunsPage } from '@/features/automations/components/MhdAutomationRunsPage';
 
 export function AppRouter() {
   const modules = MHD_NAV_GROUPS.flatMap((group) => group.items);
@@ -45,6 +49,10 @@ export function AppRouter() {
               <Route path="users/:userId" element={<MhdUserRecordPage />} />
               <Route path="tasks" element={<MhdTasksPage />} />
               <Route path="tasks/:taskId" element={<MhdTaskRecordPage />} />
+              <Route path="automations" element={<MhdAutomationsPage />} />
+              <Route path="automations/rules/:ruleId" element={<MhdAutomationRuleRecordPage />} />
+              <Route path="automations/runs" element={<MhdAutomationRunsPage />} />
+              <Route path="automations/runs/:runId" element={<MhdAutomationRunRecordPage />} />
               {modules.map((item) => (
                 <Route
                   key={item.path}

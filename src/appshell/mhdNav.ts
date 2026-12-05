@@ -28,6 +28,8 @@ export const MHD_NAV_GROUPS: MhdNavGroup[] = [
     items: [
       { key: 'activities', label: 'Activities', path: '/activities', icon: 'activities' },
       { key: 'tasks', label: 'Tasks', path: '/tasks', icon: 'tasks' },
+      { key: 'automations', label: 'Automations', path: '/automations', icon: 'sparkle' },
+      { key: 'automation-runs', label: 'Run History', path: '/automations/runs', icon: 'activities' },
     ],
   },
   {
@@ -44,7 +46,8 @@ export function mhdVisibleNavGroups(roles: MhdAuthRoleName[]): MhdNavGroup[] {
 }
 
 export function mhdFindNavItem(pathname: string): MhdNavItem | undefined {
-  return MHD_NAV_GROUPS.flatMap((group) => group.items).find(
-    (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
-  );
+  // Most specific path wins, so /automations/runs/x is Run History, not Automations.
+  return MHD_NAV_GROUPS.flatMap((group) => group.items)
+    .filter((item) => pathname === item.path || pathname.startsWith(`${item.path}/`))
+    .sort((a, b) => b.path.length - a.path.length)[0];
 }
