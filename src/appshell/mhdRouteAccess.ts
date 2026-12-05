@@ -144,7 +144,8 @@ export const MHD_ROUTE_ACCESS: MhdRouteAccessRule[] = [
   },
   {
     path: '/automations',
-    roles: ['Platform Admin', 'HR Partner', 'HR Admin', 'HR Specialist', 'Client Admin', 'Executive Leadership', 'Director'],
+    // Same audience as the automation read RPCs (list_rules, list_runs, get_rule, get_run, list_catalog): Platform Admin, HR Partner, Client Admin.
+    roles: ['Platform Admin', 'HR Partner', 'Client Admin'],
   },
   // Wizards hub (/wizards) — a directory of every guided-creation wizard in the
   // app (Job Description, Leave Intake, Compensation Classification, Contractor

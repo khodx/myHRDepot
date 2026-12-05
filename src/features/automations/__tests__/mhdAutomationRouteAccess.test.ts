@@ -28,6 +28,12 @@ describe('automations route access', () => {
     }
   });
 
+  it('excludes roles the automation RPCs refuse, so the page never loads into an access error', () => {
+    for (const role of ['HR Admin', 'HR Specialist', 'Executive Leadership', 'Director'] as MhdAuthRoleName[]) {
+      expect(mhdCanAccessRoute('/automations', [role])).toBe(false);
+    }
+  });
+
   it('applies the same rule to the rule and run detail sub-routes via prefix match', () => {
     expect(mhdCanAccessRoute('/automations/rules/rule-1', ['HR Partner'])).toBe(true);
     expect(mhdCanAccessRoute('/automations/runs/run-1', ['Client Admin'])).toBe(true);
