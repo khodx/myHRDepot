@@ -19,6 +19,13 @@
   --sans: Arial, Helvetica, sans-serif;
   --hf: Arial, Helvetica, sans-serif;
   --mono: Arial, Helvetica, sans-serif;
+  --acc: #ab0000;
+  --accd: #8c0000;
+  --onacc: #ffffff;
+  --onsk: #ffffff;
+  --hov: #dcedf0;
+  --hovx: #ab0000;
+  --grad: linear-gradient(120deg, #000000 0%, #000766 100%);
   --pad: 11px;
   --fs: 13.5px;
 }
