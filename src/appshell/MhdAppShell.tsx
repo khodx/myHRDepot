@@ -36,6 +36,7 @@ export function MhdAppShell() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
+  const [appsOpen, setAppsOpen] = useState(false);
 
   useEffect(() => {
     if (activeItem) record(activeItem.key);
@@ -47,7 +48,10 @@ export function MhdAppShell() {
         event.preventDefault();
         setPaletteOpen(true);
       }
-      if (event.key === 'Escape') setProfileOpen(false);
+      if (event.key === 'Escape') {
+        setProfileOpen(false);
+        setAppsOpen(false);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -145,7 +149,13 @@ export function MhdAppShell() {
       <div className="shell">
         <nav className="tree light tw-n">
           <div className="th">
-            <MhdButton variant="ghost" className="ab" onClick={() => navigate('/')}>
+            <MhdButton
+              variant="ghost"
+              className="ab"
+              title="Open all apps"
+              aria-haspopup="dialog"
+              onClick={() => setAppsOpen(true)}
+            >
               <MhdIcon name="apps" />
               <span>Apps</span>
             </MhdButton>
@@ -184,6 +194,43 @@ export function MhdAppShell() {
           </div>
         </main>
       </div>
+      {appsOpen && (
+        <div className="popwrap" role="presentation" onMouseDown={() => setAppsOpen(false)}>
+          <div
+            className="pop"
+            role="dialog"
+            aria-modal="true"
+            aria-label="All apps"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            {groups.map((group) => (
+              <section key={group.label}>
+                <h5>{group.label}</h5>
+                <div className="tiles s">
+                  {group.items.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className="tile"
+                      onClick={() => {
+                        setAppsOpen(false);
+                        goTo(item.path, item.key);
+                      }}
+                    >
+                      <span className="ti">
+                        <MhdIcon name={item.icon} />
+                      </span>
+                      <b>{item.label}</b>
+                      {item.count !== undefined && <small>{item.count} records</small>}
+                      {item.count !== undefined && <em>{item.count}</em>}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
       <MhdCommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );

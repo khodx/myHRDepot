@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { MhdListPage } from '@/components/ui/MhdListPage';
 import { useMhdCurrentEmploymentStates, useMhdPeople } from '../Hook';
-import { mhdPeopleToListRows } from '../mhdPeopleListRows';
+import { mhdPeopleColumns, mhdPeopleToListRows } from '../mhdPeopleListRows';
 
 export function MhdPeoplePage() {
   const navigate = useNavigate();
@@ -12,6 +12,7 @@ export function MhdPeoplePage() {
   return (
     <MhdListPage
       title="People"
+      columns={mhdPeopleColumns}
       rows={mhdPeopleToListRows(peopleQuery.people, statesQuery.data)}
       isLoading={peopleQuery.isLoading || statesQuery.isLoading}
       errorMessage={

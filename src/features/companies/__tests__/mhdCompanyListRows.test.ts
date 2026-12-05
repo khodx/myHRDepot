@@ -28,6 +28,7 @@ describe('mhdCompanyToListRow', () => {
       stage: 'done',
       date: mhdFormatDate(company.createdAt),
       owner: '—',
+      cells: { name: 'Acme Inc.', address: 'Seattle', phone: '—', email: '—' },
     });
   });
 

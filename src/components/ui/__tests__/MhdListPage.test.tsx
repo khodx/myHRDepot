@@ -104,4 +104,29 @@ describe('MhdListPage', () => {
     fireEvent.click(screen.getByText('Zoe'));
     expect(onOpenRow).toHaveBeenCalledWith('1');
   });
+
+  it('renders the supplied columns and sorts date columns by their sort value', () => {
+    const cellRows: MhdListRow[] = [
+      { ...rows[0], cells: { subject: 'Zed', due: '12/1/2026' }, sortCells: { due: '2026-12-01' } },
+      { ...rows[1], cells: { subject: 'Amy', due: '2/1/2027' }, sortCells: { due: '2027-02-01' } },
+    ];
+    renderPage({
+      rows: cellRows,
+      columns: [
+        { key: 'subject', label: 'Subject', link: true },
+        { key: 'due', label: 'Due Date' },
+        { key: 'status', label: 'Status', kind: 'status' },
+      ],
+    });
+
+    expect(screen.getByRole('columnheader', { name: 'Due Date' })).toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Owner' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('columnheader', { name: 'Due Date' }));
+    fireEvent.click(screen.getByRole('columnheader', { name: /Due Date/ }));
+    const cells = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) => row.textContent);
+    expect(cells[0]).toContain('Amy');
+  });
 });

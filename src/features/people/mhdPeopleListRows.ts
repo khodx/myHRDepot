@@ -1,7 +1,16 @@
 import { mhdFormatDate } from '@/utils/mhdDateFormat';
 
-import type { MhdListRow } from '@/components/ui/mhdListTypes';
+import type { MhdListColumn, MhdListRow } from '@/components/ui/mhdListTypes';
 import type { MhdPerson } from './Types';
+
+export const mhdPeopleColumns: MhdListColumn[] = [
+  { key: 'company', label: 'Company', width: '17%' },
+  { key: 'name', label: 'First and Last Name', link: true },
+  { key: 'address', label: 'Address' },
+  { key: 'phone', label: 'Phone' },
+  { key: 'email', label: 'Email', width: '26%' },
+  { key: 'status', label: 'Status', kind: 'status' },
+];
 
 function personDetail(person: MhdPerson): string {
   const details = [person.companyName, person.primaryEmail].filter((detail): detail is string =>
@@ -49,6 +58,14 @@ export function mhdPersonToListRow(
     stage: mhdEmploymentStage(state),
     date: mhdFormatDate(person.createdAt),
     owner: person.managerDisplayName || '—',
+    // The people table stores no address; phone falls back to the primary mobile.
+    cells: {
+      company: person.companyName || '—',
+      name: [person.firstName, person.lastName].filter(Boolean).join(' ') || person.displayName,
+      address: '—',
+      phone: person.primaryPhone || person.primaryMobile || '—',
+      email: person.primaryEmail || '—',
+    },
   };
 }
 

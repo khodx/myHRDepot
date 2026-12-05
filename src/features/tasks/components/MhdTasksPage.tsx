@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { MhdListPage } from '@/components/ui/MhdListPage';
 import { useMhdAuth } from '@/features/authentication/Hook';
 import { useMhdTasks } from '../Hook';
-import { mhdTasksToListRows } from '../mhdTaskListRows';
+import { mhdTaskColumns, mhdTasksToListRows } from '../mhdTaskListRows';
 
 export function MhdTasksPage() {
   const navigate = useNavigate();
@@ -13,6 +13,7 @@ export function MhdTasksPage() {
   return (
     <MhdListPage
       title="Tasks"
+      columns={mhdTaskColumns}
       rows={mhdTasksToListRows(query.tasks)}
       isLoading={query.isLoading}
       errorMessage={query.errorMessage}
