@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 
 import { MhdButton } from './MhdButton';
 import { MhdStatusPill } from './MhdStatusPill';
@@ -132,7 +132,7 @@ export function MhdRecordPage({
           ← Back to {moduleLabel}
         </MhdButton>
         <span className="bcr">
-          {moduleLabel} › {title}
+          {moduleLabel} <i>/</i> <b>{title}</b>
         </span>
       </div>
       {mode === 'view' && record ? (

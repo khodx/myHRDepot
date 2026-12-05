@@ -8,6 +8,7 @@ import { mhdClassNames } from '@/utils/mhdClassNames';
 import { MhdCommandPalette } from './MhdCommandPalette';
 import { mhdFindNavItem, mhdVisibleNavGroups, type MhdNavGroup } from './mhdNav';
 import { useMhdRecentModules } from './useMhdRecentModules';
+import { useMhdStableControlWidths } from './useMhdStableControlWidths';
 
 function initials(name: string): string {
   return name
@@ -20,6 +21,7 @@ function initials(name: string): string {
 }
 
 export function MhdAppShell() {
+  useMhdStableControlWidths();
   const navigate = useNavigate();
   const location = useLocation();
   const { roles, profile, signOut } = useMhdAuth();
