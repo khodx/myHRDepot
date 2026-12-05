@@ -1,5 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
+import { MhdEnrollMfaPage } from '@/features/authentication/components/MhdEnrollMfaPage';
+import { MhdMfaChallengePage } from '@/features/authentication/components/MhdMfaChallengePage';
 import { MhdProtectedRoute } from '@/features/authentication/MhdProtectedRoute';
 import { MhdAppsHomePage } from '@/appshell/MhdAppsHomePage';
 import { MhdAppShell } from '@/appshell/MhdAppShell';
@@ -16,6 +18,8 @@ export function AppRouter() {
       <Routes>
         <Route path="/login" element={<MhdLoginPage />} />
         <Route element={<MhdProtectedRoute />}>
+          <Route path="/enroll-mfa" element={<MhdEnrollMfaPage />} />
+          <Route path="/mfa-challenge" element={<MhdMfaChallengePage />} />
           <Route element={<MhdAppShell />}>
             <Route element={<MhdRouteGuard />}>
               <Route index element={<MhdAppsHomePage />} />

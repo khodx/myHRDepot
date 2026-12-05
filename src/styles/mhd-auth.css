@@ -45,3 +45,34 @@
   color: var(--ac);
   font-size: 12px;
 }
+
+.mhd-auth-panel p {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.mhd-auth-qr {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 12px;
+}
+
+.mhd-auth-codes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.mhd-auth-link {
+  padding: 0;
+  border: 0;
+  color: var(--mu);
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
