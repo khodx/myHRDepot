@@ -1,5 +1,8 @@
 .mhd-auth-page {
   min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 16px;
   display: grid;
   place-items: center;
   background: var(--bg);
@@ -8,21 +11,24 @@
 }
 
 .mhd-auth-panel {
-  width: min(100% - 32px, 380px);
-  padding: 32px;
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+  padding: 24px;
   background: var(--pn);
   border: 1px solid var(--ln);
   border-radius: var(--r);
 }
 
 .mhd-auth-panel .brand {
-  margin-bottom: 28px;
+  margin-bottom: 16px;
   color: var(--ac);
   font-size: 20px;
 }
 
 .mhd-auth-panel h1 {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
+  font-size: 20px;
 }
 
 .mhd-auth-panel form {
@@ -75,4 +81,26 @@
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.mhd-auth-panel--wide {
+  max-width: 640px;
+}
+
+.mhd-auth-split {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.mhd-auth-qrcol code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .mhd-auth-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 }

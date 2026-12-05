@@ -41,7 +41,7 @@ export function MhdEnrollMfaPage() {
 
   return (
     <main className="mhd-auth-page">
-      <section className="mhd-auth-panel" aria-labelledby="mfa-heading">
+      <section className="mhd-auth-panel mhd-auth-panel--wide" aria-labelledby="mfa-heading">
         <div className="brand">
           my<b>HR</b>Depot
         </div>
@@ -53,21 +53,27 @@ export function MhdEnrollMfaPage() {
           </p>
         )}
         {step.kind === 'scan' && (
-          <>
-            <p>Scan this code with an authenticator app, then enter the six-digit code it shows.</p>
-            <img
-              className="mhd-auth-qr"
-              src={step.enrollment.qrCodeSvg}
-              alt="Authenticator setup QR code"
-            />
-            <p>
-              Cannot scan? Enter this key instead: <code>{step.enrollment.secret}</code>
-            </p>
-            <MhdMfaCodeForm
-              submitLabel="Verify And Continue"
-              onSubmitCode={(code) => verify(step.enrollment, code)}
-            />
-          </>
+          <div className="mhd-auth-split">
+            <div className="mhd-auth-qrcol">
+              <img
+                className="mhd-auth-qr"
+                src={step.enrollment.qrCodeSvg}
+                alt="Authenticator setup QR code"
+              />
+              <p>
+                Cannot scan? Enter this key instead: <code>{step.enrollment.secret}</code>
+              </p>
+            </div>
+            <div>
+              <p>
+                Scan the code with an authenticator app, then enter the six-digit code it shows.
+              </p>
+              <MhdMfaCodeForm
+                submitLabel="Verify And Continue"
+                onSubmitCode={(code) => verify(step.enrollment, code)}
+              />
+            </div>
+          </div>
         )}
         {step.kind === 'recovery' && (
           <>
