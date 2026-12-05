@@ -158,29 +158,12 @@ kbd {
   color: rgb(255, 255, 255);
 }
 .ni em {
+  font: 700 9px var(--sans);
   position: absolute;
   top: 1px;
   right: 1px;
   background: rgb(229, 72, 77);
   color: rgb(255, 255, 255);
-  font-variant-ligatures:;
-  font-variant-caps:;
-  font-variant-numeric:;
-  font-variant-east-asian:;
-  font-variant-alternates:;
-  font-variant-position:;
-  font-variant-emoji:;
-  font-weight:;
-  font-stretch:;
-  font-size:;
-  line-height:;
-  font-family:;
-  font-optical-sizing:;
-  font-size-adjust:;
-  font-kerning:;
-  font-feature-settings:;
-  font-variation-settings:;
-  font-language-override:;
   font-style: normal;
   border-radius: 8px;
   padding: 1px 4px;
@@ -410,29 +393,12 @@ i {
   color: var(--mu);
 }
 .tile em {
+  font: 700 10.5px var(--sans);
   position: absolute;
   top: 12px;
   right: 12px;
   background: rgb(229, 72, 77);
   color: rgb(255, 255, 255);
-  font-variant-ligatures:;
-  font-variant-caps:;
-  font-variant-numeric:;
-  font-variant-east-asian:;
-  font-variant-alternates:;
-  font-variant-position:;
-  font-variant-emoji:;
-  font-weight:;
-  font-stretch:;
-  font-size:;
-  line-height:;
-  font-family:;
-  font-optical-sizing:;
-  font-size-adjust:;
-  font-kerning:;
-  font-feature-settings:;
-  font-variation-settings:;
-  font-language-override:;
   font-style: normal;
   border-radius: 10px;
   padding: 2px 7px;
@@ -505,26 +471,9 @@ i {
   color: var(--mu);
 }
 .rn {
+  font: 11.5px var(--mono);
   width: 44px;
   color: var(--mu);
-  font-style:;
-  font-variant-ligatures:;
-  font-variant-caps:;
-  font-variant-east-asian:;
-  font-variant-alternates:;
-  font-variant-position:;
-  font-variant-emoji:;
-  font-weight:;
-  font-stretch:;
-  font-size:;
-  line-height:;
-  font-family:;
-  font-optical-sizing:;
-  font-size-adjust:;
-  font-kerning:;
-  font-feature-settings:;
-  font-variation-settings:;
-  font-language-override:;
   font-variant-numeric: tabular-nums;
   border-right: 1px solid var(--ln);
   background: var(--bg);
@@ -617,25 +566,8 @@ i {
   cursor: pointer;
 }
 .tool h3 i {
+  font: 12px var(--mono);
   margin-left: 8px;
-  font-style:;
-  font-variant-ligatures:;
-  font-variant-caps:;
-  font-variant-numeric:;
-  font-variant-east-asian:;
-  font-variant-alternates:;
-  font-variant-position:;
-  font-variant-emoji:;
-  font-stretch:;
-  font-size:;
-  line-height:;
-  font-family:;
-  font-optical-sizing:;
-  font-size-adjust:;
-  font-kerning:;
-  font-feature-settings:;
-  font-variation-settings:;
-  font-language-override:;
   font-weight: 400;
 }
 .tool h3 {
@@ -812,20 +744,6 @@ select {
 }
 .sb {
   margin: 0px 22px 16px;
-  border-right-color:;
-  border-right-style:;
-  border-right-width:;
-  border-bottom-color:;
-  border-bottom-style:;
-  border-bottom-width:;
-  border-left-color:;
-  border-left-style:;
-  border-left-width:;
-  border-image-source:;
-  border-image-slice:;
-  border-image-width:;
-  border-image-outset:;
-  border-image-repeat:;
   border-top: 0px;
   border-radius: 0 0 var(--r) var(--r);
   background: var(--pn);
@@ -892,37 +810,9 @@ html[data-sel='navy'] .tree .ni.on {
   background: rgba(0, 0, 0, 0.7);
 }
 .scr {
-  border-top-color:;
-  border-top-style:;
-  border-top-width:;
-  border-right-color:;
-  border-right-style:;
-  border-right-width:;
-  border-left-color:;
-  border-left-style:;
-  border-left-width:;
-  border-image-source:;
-  border-image-slice:;
-  border-image-width:;
-  border-image-outset:;
-  border-image-repeat:;
   border-bottom: 0px;
 }
 .sb {
-  border-right-color:;
-  border-right-style:;
-  border-right-width:;
-  border-bottom-color:;
-  border-bottom-style:;
-  border-bottom-width:;
-  border-left-color:;
-  border-left-style:;
-  border-left-width:;
-  border-image-source:;
-  border-image-slice:;
-  border-image-width:;
-  border-image-outset:;
-  border-image-repeat:;
   border-top: 1px solid var(--ln);
 }
 .tb th {
@@ -1022,20 +912,6 @@ html[data-sel='navy'] .tree .ni.on {
   box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 8px;
 }
 .sb {
-  border-right-color:;
-  border-right-style:;
-  border-right-width:;
-  border-bottom-color:;
-  border-bottom-style:;
-  border-bottom-width:;
-  border-left-color:;
-  border-left-style:;
-  border-left-width:;
-  border-image-source:;
-  border-image-slice:;
-  border-image-width:;
-  border-image-outset:;
-  border-image-repeat:;
   border-top: 0px;
 }
 .tb th {
