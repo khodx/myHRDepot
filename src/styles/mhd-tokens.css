@@ -1,0 +1,24 @@
+/* Final Red - Style 03 v33 tokens, baked from the approved mockup. */
+:root {
+  --bg: #f3f4f6;
+  --pn: #ffffff;
+  --ink: #060606;
+  --mu: #555a64;
+  --ln: #cfd2d8;
+  --ac: #ab0000;
+  --aci: #ffffff;
+  --cp: #ab0000;
+  --cpi: #ffffff;
+  --hi: #f5e0e0;
+  --zebra: #f4f5f7;
+  --tb: #eaecef;
+  --nv: #eaecef;
+  --nvi: #060606;
+  --sk: #ab0000;
+  --r: 4px;
+  --sans: Arial, Helvetica, sans-serif;
+  --hf: Arial, Helvetica, sans-serif;
+  --mono: Arial, Helvetica, sans-serif;
+  --pad: 11px;
+  --fs: 13.5px;
+}
