@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { mhdTaskService } from './Service';
 import type { MhdCompanyId } from '@/features/companies/Types';
 import type { MhdDocumentMutationContext } from '@/features/documents/Types';
@@ -193,10 +193,7 @@ export function useMhdTasks(
     return {
       total: tasks.length,
       overdue: tasks.filter(
-        (task) =>
-          task.dueDate &&
-          !task.completedDate &&
-          task.dueDate < mhdToIsoDateString(),
+        (task) => task.dueDate && !task.completedDate && task.dueDate < mhdToIsoDateString(),
       ).length,
       completed: tasks.filter(
         (task) => task.completedDate !== null || task.statusName === 'Completed',
@@ -225,6 +222,22 @@ export function useMhdTasks(
     bulkUpdatePriority,
     bulkUpdateAssignees,
   };
+}
+
+/** Deletes one task as the signed-in user; callers navigate away on success. */
+export function useMhdDeleteTask() {
+  return useMutation({
+    mutationFn: ({ taskId, actorUserId }: { taskId: string; actorUserId: string }) =>
+      mhdTaskService.deleteTask(taskId, { actorUserId }),
+  });
+}
+
+export function useMhdTask(taskId: string) {
+  return useQuery({
+    queryKey: ['mhd-tasks', 'detail', taskId],
+    queryFn: () => mhdTaskService.getTaskById(taskId),
+    enabled: taskId.length > 0,
+  });
 }
 
 export function useMhdRequestTaskDashboardReport(context: MhdDocumentMutationContext | null) {

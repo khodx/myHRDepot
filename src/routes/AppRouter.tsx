@@ -17,6 +17,8 @@ import { MhdPeoplePage } from '@/features/people/components/MhdPeoplePage';
 import { MhdPersonRecordPage } from '@/features/people/components/MhdPersonRecordPage';
 import { MhdUsersPage } from '@/features/users/components/MhdUsersPage';
 import { MhdUserRecordPage } from '@/features/users/components/MhdUserRecordPage';
+import { MhdTasksPage } from '@/features/tasks/components/MhdTasksPage';
+import { MhdTaskRecordPage } from '@/features/tasks/components/MhdTaskRecordPage';
 
 export function AppRouter() {
   const modules = MHD_NAV_GROUPS.flatMap((group) => group.items);
@@ -41,6 +43,8 @@ export function AppRouter() {
               <Route path="people/:personId" element={<MhdPersonRecordPage />} />
               <Route path="users" element={<MhdUsersPage />} />
               <Route path="users/:userId" element={<MhdUserRecordPage />} />
+              <Route path="tasks" element={<MhdTasksPage />} />
+              <Route path="tasks/:taskId" element={<MhdTaskRecordPage />} />
               {modules.map((item) => (
                 <Route
                   key={item.path}
