@@ -68,6 +68,7 @@ export function MhdListPage({
   onNew,
   onEditRow,
   hasNewAction,
+  toolbar,
 }: MhdListPageProps) {
   const tableColumns = columns ?? defaultColumns;
   const customColumns = columns !== undefined;
@@ -170,6 +171,7 @@ export function MhdListPage({
             {visibleRows.length} of {viewRows.length}
           </i>
         </h3>
+        {toolbar}
         <span className="cw">
           <MhdButton variant="ghost" onClick={() => setColumnsOpen((open) => !open)}>
             Columns

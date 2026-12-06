@@ -47,4 +47,6 @@ export type MhdListPageProps = {
   onNew: () => void;
   onEditRow?: (id: string) => void;
   hasNewAction: boolean;
+  /** Extra controls shown in the title row, beside Columns and Filters (for example a company picker). */
+  toolbar?: ReactNode;
 };

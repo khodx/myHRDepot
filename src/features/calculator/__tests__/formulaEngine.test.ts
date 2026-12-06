@@ -20,6 +20,19 @@ describe('mhd formula engine', () => {
     expect(mhdEvaluateFormula('round(2.567, 2)', {})).toBe(2.57);
     expect(mhdEvaluateFormula('abs(-4) + floor(2.9) + ceil(2.1)', {})).toBe(9);
   });
+
+  it('evaluates sqrt, trunc, sign, mod and clamp', () => {
+    expect(mhdEvaluateFormula('sqrt(81)', {})).toBe(9);
+    expect(mhdEvaluateFormula('trunc(-2.9) + sign(-7) + sign(0)', {})).toBe(-3);
+    expect(mhdEvaluateFormula('mod(-1, 7)', {})).toBe(6);
+    expect(mhdEvaluateFormula('clamp(120, 0, 100) + clamp(-5, 0, 100)', {})).toBe(100);
+  });
+
+  it('rejects invalid arguments to the new functions', () => {
+    expect(() => mhdEvaluateFormula('sqrt(-1)', {})).toThrow(/negative/);
+    expect(() => mhdEvaluateFormula('mod(5, 0)', {})).toThrow(/division by zero/);
+    expect(() => mhdEvaluateFormula('clamp(5, 10, 1)', {})).toThrow(/lower bound/);
+  });
   it('resolves fields and reports missing fields', () => {
     expect(mhdParseFormula('hours * rate').fieldReferences).toEqual(['hours', 'rate']);
     expect(mhdEvaluateFormula('hours * rate', { hours: 8, rate: 20 })).toBe(160);

@@ -4,6 +4,8 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { MhdButton } from '@/components/ui/MhdButton';
 import { MhdIcon } from '@/components/ui/MhdIcon';
 import { useMhdAuth } from '@/features/authentication/Hook';
+import { MhdImpersonationBanner } from '@/features/authentication/components/MhdImpersonationBanner';
+import { MhdPersonaSwitcher } from '@/features/authentication/components/MhdPersonaSwitcher';
 import { mhdClassNames } from '@/utils/mhdClassNames';
 import { MhdCommandPalette } from './MhdCommandPalette';
 import { MhdAskPanel } from './MhdAskPanel';
@@ -75,6 +77,7 @@ export function MhdAppShell() {
 
   return (
     <div id="app" className="sh-tree ct-page">
+      <MhdImpersonationBanner />
       <header className="top">
         <div className="brand">
           my<b>HR</b>Depot
@@ -103,6 +106,7 @@ export function MhdAppShell() {
           <span>Search or jump to…</span>
           <kbd>Ctrl K</kbd>
         </button>
+        <MhdPersonaSwitcher />
         <button
           type="button"
           className="av"

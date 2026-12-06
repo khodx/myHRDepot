@@ -23,6 +23,7 @@ type Expression =
 
 const BUILTIN_ARITIES: Readonly<Record<string, readonly [number, number]>> = {
   min: [2, 2], max: [2, 2], round: [1, 2], abs: [1, 1], floor: [1, 1], ceil: [1, 1],
+  sqrt: [1, 1], trunc: [1, 1], sign: [1, 1], mod: [2, 2], clamp: [3, 3],
 };
 
 function tokenize(formula: string): Token[] {
@@ -165,6 +166,29 @@ function finite(value: number, context: string): number {
   return value;
 }
 
+function evaluateBuiltin(name: string, args: number[]): number {
+  switch (name) {
+    case 'min': return Math.min(...args);
+    case 'max': return Math.max(...args);
+    case 'abs': return Math.abs(args[0]);
+    case 'floor': return Math.floor(args[0]);
+    case 'ceil': return Math.ceil(args[0]);
+    case 'round': return args[1] === undefined ? Math.round(args[0]) : Math.round(args[0] * 10 ** args[1]) / 10 ** args[1];
+    case 'sqrt':
+      if (args[0] < 0) throw new Error('Formula runtime error: sqrt of a negative number.');
+      return Math.sqrt(args[0]);
+    case 'trunc': return Math.trunc(args[0]);
+    case 'sign': return Math.sign(args[0]);
+    case 'mod':
+      if (args[1] === 0) throw new Error('Formula runtime error: division by zero.');
+      return ((args[0] % args[1]) + args[1]) % args[1];
+    case 'clamp':
+      if (args[1] > args[2]) throw new Error('Formula runtime error: clamp lower bound exceeds upper bound.');
+      return Math.min(Math.max(args[0], args[1]), args[2]);
+    default: throw new Error(`Unknown function '${name}'.`);
+  }
+}
+
 function evaluate(expression: Expression, values: Record<string, number>): number {
   if (expression.type === 'number') return expression.value;
   if (expression.type === 'field') {
@@ -175,7 +199,7 @@ function evaluate(expression: Expression, values: Record<string, number>): numbe
   if (expression.type === 'ternary') return evaluate(evaluate(expression.condition, values) !== 0 ? expression.ifTrue : expression.ifFalse, values);
   if (expression.type === 'call') {
     const args = expression.arguments.map((argument) => evaluate(argument, values));
-    const result = expression.name === 'min' ? Math.min(...args) : expression.name === 'max' ? Math.max(...args) : expression.name === 'abs' ? Math.abs(args[0]) : expression.name === 'floor' ? Math.floor(args[0]) : expression.name === 'ceil' ? Math.ceil(args[0]) : args[1] === undefined ? Math.round(args[0]) : Math.round(args[0] * 10 ** args[1]) / 10 ** args[1];
+    const result = evaluateBuiltin(expression.name, args);
     return finite(result, `function '${expression.name}'`);
   }
   const left = evaluate(expression.left, values); const right = evaluate(expression.right, values);
