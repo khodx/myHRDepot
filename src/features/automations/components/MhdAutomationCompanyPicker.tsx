@@ -1,7 +1,31 @@
 import { useMhdCompanies } from '@/features/companies/Hook';
 
-/** Company choice for the Automations list pages. Only rendered for a Platform Admin, who may see every company. */
+/**
+ * Company for the Automations list pages. Editable only for the platform operator (see
+ * mhdIsPlatformOperator); everyone else sees their own company, read-only (`readOnlyName`).
+ * The company list is fetched only by the editable variant.
+ */
 export function MhdAutomationCompanyPicker({
+  companyId,
+  onChange,
+  readOnlyName,
+}: {
+  companyId: string | null;
+  onChange: (companyId: string) => void;
+  readOnlyName: string | null;
+}) {
+  if (readOnlyName !== null) {
+    return (
+      <label className="company-pick">
+        <span>Company</span>
+        <input type="text" value={readOnlyName} readOnly aria-readonly="true" />
+      </label>
+    );
+  }
+  return <MhdEditableCompanyPicker companyId={companyId} onChange={onChange} />;
+}
+
+function MhdEditableCompanyPicker({
   companyId,
   onChange,
 }: {

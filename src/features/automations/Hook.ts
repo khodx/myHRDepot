@@ -7,6 +7,7 @@ import {
   mhdSubscribeAutomationCompany,
   mhdWriteAutomationCompany,
 } from './mhdAutomationCompanyStore';
+import { mhdIsPlatformOperator } from '@/utils/mhdPlatformOperator';
 import type { MhdAutomationSetRuleActiveInput } from './Types';
 
 export const mhdAutomationQueryKeys = {
@@ -87,7 +88,7 @@ export function useMhdSetAutomationRuleActive(companyId: string | null) {
  */
 export function useMhdAutomationCompanyScope() {
   const { profile, authUserId } = useMhdAuth();
-  const canChoose = Boolean(profile?.realIsAdmin) && !profile?.impersonation.isImpersonating;
+  const canChoose = mhdIsPlatformOperator(profile) && !profile?.impersonation.isImpersonating;
   const stored = useSyncExternalStore(mhdSubscribeAutomationCompany, () =>
     mhdReadAutomationCompany(authUserId),
   );
@@ -98,8 +99,8 @@ export function useMhdAutomationCompanyScope() {
 
   return {
     companyId: canChoose && stored ? stored : (profile?.companyId ?? null),
+    ownCompanyName: profile?.companyName ?? null,
     setCompanyId,
     canChoose,
   };
 }
-

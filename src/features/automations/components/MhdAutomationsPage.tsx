@@ -7,7 +7,7 @@ import { mhdAutomationRuleColumns, mhdAutomationRulesToListRows } from '../mhdAu
 
 export function MhdAutomationsPage() {
   const navigate = useNavigate();
-  const { companyId, setCompanyId, canChoose } = useMhdAutomationCompanyScope();
+  const { companyId, setCompanyId, canChoose, ownCompanyName } = useMhdAutomationCompanyScope();
   const query = useMhdAutomationRules(companyId);
 
   return (
@@ -18,7 +18,13 @@ export function MhdAutomationsPage() {
       isLoading={query.isLoading}
       errorMessage={query.error ? query.error.message : null}
       onOpenRow={(id) => navigate(`/automations/rules/${id}`)}
-      toolbar={canChoose ? <MhdAutomationCompanyPicker companyId={companyId} onChange={setCompanyId} /> : undefined}
+      toolbar={
+        <MhdAutomationCompanyPicker
+          companyId={companyId}
+          onChange={setCompanyId}
+          readOnlyName={canChoose ? null : (ownCompanyName ?? 'Your Company')}
+        />
+      }
       onNew={() => undefined}
       hasNewAction={false}
     />
